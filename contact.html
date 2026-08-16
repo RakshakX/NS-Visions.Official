@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact NS Visions — Let's Build What's Next</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+
+    theme: {
+        extend: {
+
+            colors: {
+                "surface-bright": "#393939",
+                "on-primary": "#303030",
+                "inverse-primary": "#5e5e5e",
+                "primary": "#c6c6c6",
+                "primary-container": "#000000",
+                "primary-fixed-dim": "#c6c6c6",
+                "on-secondary-fixed": "#1c1b1b",
+                "surface-container-high": "#2a2a2a",
+                "on-primary-fixed-variant": "#474747",
+                "on-tertiary-fixed": "#1c1b1b",
+                "surface-dim": "#131313",
+                "secondary-fixed-dim": "#c9c6c5",
+                "on-error-container": "#ffdad6",
+                "surface-container-low": "#1b1b1b",
+                "surface-container": "#1f1f1f",
+                "on-surface": "#e2e2e2",
+                "outline": "#988e90",
+                "on-secondary-container": "#bab8b7",
+                "on-secondary": "#313030",
+                "secondary-fixed": "#e5e2e1",
+                "primary-fixed": "#e2e2e2",
+                "background": "#131313",
+                "on-primary-fixed": "#1b1b1b",
+                "surface-tint": "#c6c6c6",
+                "inverse-surface": "#e2e2e2",
+                "on-secondary-fixed-variant": "#474646",
+                "tertiary-container": "#000000",
+                "surface-container-highest": "#353535",
+                "on-background": "#e2e2e2",
+                "on-primary-container": "#757575",
+                "secondary": "#c9c6c5",
+                "secondary-container": "#4a4949",
+                "error": "#ffb4ab",
+                "error-container": "#93000a",
+                "on-surface-variant": "#cfc4c5",
+                "on-tertiary": "#313030",
+                "surface-variant": "#353535",
+                "surface": "#131313",
+                "on-error": "#690005",
+                "tertiary": "#c8c6c5",
+                "outline-variant": "#4c4546",
+                "inverse-on-surface": "#303030",
+                "tertiary-fixed": "#e5e2e1",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "on-tertiary-fixed-variant": "#474646",
+                "surface-container-lowest": "#0e0e0e",
+                "on-tertiary-container": "#767575",
+                "accent": "#4f86f7"
+            },
+
+            borderRadius: {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+
+            spacing: {
+                "container-max": "1440px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "unit": "8px"
+            },
+
+            fontFamily: {
+                "headline-lg": ["Sora"],
+                "body-lg": ["Inter"],
+                "display-xl": ["Sora"],
+                "display-xl-mobile": ["Sora"],
+                "body-md": ["Inter"],
+                "headline-lg-mobile": ["Sora"],
+                "label-caps": ["JetBrains Mono"]
+            },
+
+            fontSize: {
+                "headline-lg": [
+                    "48px",
+                    {
+                        lineHeight: "56px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "body-lg": [
+                    "18px",
+                    {
+                        lineHeight: "28px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "display-xl": [
+                    "84px",
+                    {
+                        lineHeight: "90px",
+                        letterSpacing: "-0.04em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "display-xl-mobile": [
+                    "48px",
+                    {
+                        lineHeight: "52px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "body-md": [
+                    "16px",
+                    {
+                        lineHeight: "24px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "headline-lg-mobile": [
+                    "32px",
+                    {
+                        lineHeight: "38px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "label-caps": [
+                    "12px",
+                    {
+                        lineHeight: "16px",
+                        letterSpacing: "0.1em",
+                        fontWeight: "500"
+                    }
+                ]
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+:root {
+    --mouse-x: 50vw;
+    --mouse-y: 50vh;
+    --cursor-scale: 1;
+}
+
+body {
+    background-color: #050505;
+    color: #e2e2e2;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+/* Cursor */
+
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    transform:
+        translate(
+            calc(var(--mouse-x) - 3px),
+            calc(var(--mouse-y) - 3px)
+        )
+        scale(var(--cursor-scale));
+    pointer-events: none;
+    z-index: 10000;
+    transition:
+        transform 0.15s cubic-bezier(0.19,1,0.22,1),
+        background 0.3s;
+    mix-blend-mode: difference;
+}
+
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform:
+        translate(
+            calc(var(--mouse-x) - 20px),
+            calc(var(--mouse-y) - 20px)
+        )
+        scale(var(--cursor-scale));
+    pointer-events: none;
+    z-index: 9999;
+    transition:
+        transform 0.3s cubic-bezier(0.19,1,0.22,1),
+        border-color 0.3s,
+        width 0.3s,
+        height 0.3s;
+}
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400px;
+    height: 400px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(79,134,247,0.15) 0%,
+            transparent 60%
+        );
+    transform:
+        translate(
+            calc(var(--mouse-x) - 200px),
+            calc(var(--mouse-y) - 200px)
+        );
+    pointer-events: none;
+    z-index: 9998;
+    transition:
+        transform 0.4s cubic-bezier(0.19,1,0.22,1),
+        opacity 0.3s ease;
+    mix-blend-mode: screen;
+}
+
+body.cursor-hover .cursor-outline {
+    transform:
+        translate(
+            calc(var(--mouse-x) - 35px),
+            calc(var(--mouse-y) - 35px)
+        );
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.8);
+    backdrop-filter: blur(2px);
+}
+
+body.cursor-hover .cursor-dot {
+    opacity: 0;
+}
+
+/* Glass Panel */
+
+.glass-panel {
+    --card-x: 50%;
+    --card-y: 50%;
+
+    background: rgba(255,255,255,0.02);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    transition:
+        transform 0.6s cubic-bezier(0.23,1,0.32,1),
+        border 0.4s,
+        box-shadow 0.4s;
+
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.glass-panel::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            800px circle at var(--card-x) var(--card-y),
+            rgba(255,255,255,0.08),
+            transparent 40%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.5s cubic-bezier(0.23,1,0.32,1);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glass-panel:hover::before {
+    opacity: 1;
+}
+
+.glass-panel:hover {
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 40px rgba(79,134,247,0.1);
+}
+
+.glass-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.text-glow {
+    text-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+/* Reveal */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    filter: blur(20px);
+
+    transition:
+        all 1.5s cubic-bezier(0.19,1,0.22,1);
+
+    will-change: transform, opacity, filter;
+}
+
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+/* Magnetic Buttons */
+
+.magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+
+    transition:
+        transform 0.5s cubic-bezier(0.23,1,0.32,1),
+        background 0.3s,
+        border 0.3s;
+
+    will-change: transform;
+}
+
+.magnetic-btn::after {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(79,134,247,0.2) 0%,
+            transparent 70%
+        );
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+.magnetic-btn:hover::after {
+    opacity: 1;
+}
+
+.js-magnetic-active {
+    transition: none !important;
+}
+
+/* Glitch */
+
+@keyframes glitch-in {
+
+    0% {
+        opacity: 0;
+        transform:
+            translate(-10px,10px)
+            skewX(-15deg)
+            scale(0.95);
+
+        filter: blur(10px);
+
+        text-shadow:
+            4px 0 rgba(255,0,0,0.5),
+            -4px 0 rgba(0,255,255,0.5);
+    }
+
+    10% {
+        opacity: 1;
+
+        transform:
+            translate(10px,-10px)
+            skewX(10deg)
+            scale(1);
+
+        filter: blur(0);
+
+        text-shadow:
+            -4px 0 rgba(255,0,0,0.5),
+            4px 0 rgba(0,255,255,0.5);
+    }
+
+    20% {
+        transform:
+            translate(-5px,5px)
+            skewX(-5deg);
+    }
+
+    30% {
+        transform:
+            translate(5px,-5px)
+            skewX(5deg);
+    }
+
+    40% {
+        transform:
+            translate(-2px,2px)
+            skewX(-2deg);
+
+        text-shadow: none;
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate(0,0)
+            skewX(0);
+
+        filter: blur(0);
+
+        text-shadow:
+            0 0 30px rgba(255,255,255,0.3);
+    }
+}
+
+.glitch-anim {
+    animation:
+        glitch-in
+        1.5s
+        cubic-bezier(0.25,0.46,0.45,0.94)
+        forwards;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #353535;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5e5e5e;
+}
+
+/* Navigation */
+
+.nav-link {
+    position: relative;
+}
+
+.nav-link.active {
+    color: #c6c6c6;
+    font-weight: 700;
+}
+
+</style>
+</head>
+
+<body class="font-body-md text-body-md antialiased selection:bg-white/20 selection:text-white">
+
+<!-- Custom Cursor -->
+
+<div class="cursor-dot hidden md:block"></div>
+<div class="cursor-outline hidden md:block"></div>
+<div class="cursor-glow hidden md:block"></div>
+
+<!-- Background -->
+
+<div class="fixed inset-0 z-[-1] pointer-events-none opacity-40">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#050505]/50 to-[#050505]"></div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- TOP NAVIGATION -->
+<!-- ========================================================= -->
+
+<nav
+aria-label="Main Navigation"
+class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-[1200px] rounded-full backdrop-blur-xl border border-white/10 bg-white/5 shadow-2xl flex justify-between items-center px-8 py-3 z-50 transition-all duration-500 ease-in-out hover:scale-[1.02] hidden md:flex">
+
+    <!-- HOME / LOGO -->
+
+    <a
+    class="font-headline-lg text-headline-lg font-bold text-on-surface text-[24px] tracking-tighter magnetic-btn"
+    href="index.html">
+
+        NS Visions
+
+    </a>
+
+
+    <!-- FOUR PAGE BUTTONS -->
+
+    <div class="flex items-center gap-6">
+
+        <!-- 1. VISION -->
+
+        <a
+        class="nav-link text-on-surface-variant font-label-caps text-label-caps hover:text-primary hover:bg-white/10 transition-all duration-300 px-3 py-2 rounded-full magnetic-btn"
+        href="vision.html">
+
+            Vision
+
+        </a>
+
+
+        <!-- 2. FOUNDER -->
+
+        <a
+        class="nav-link text-on-surface-variant font-label-caps text-label-caps hover:text-primary hover:bg-white/10 transition-all duration-300 px-3 py-2 rounded-full magnetic-btn"
+        href="founder.html">
+
+            Founder
+
+        </a>
+
+
+        <!-- 3. RAKSHAKX -->
+
+        <a
+        class="nav-link text-on-surface-variant font-label-caps text-label-caps hover:text-primary hover:bg-white/10 transition-all duration-300 px-3 py-2 rounded-full magnetic-btn"
+        href="rakshakx.html">
+
+            RakshakX
+
+        </a>
+
+
+        <!-- 4. CONTACT -->
+
+        <a
+        aria-current="page"
+        class="nav-link active border-b border-primary pb-1 px-3 py-2 font-label-caps text-label-caps magnetic-btn"
+        href="contact.html">
+
+            Contact
+
+        </a>
+
+    </div>
+
+
+    <!-- CONNECT -->
+
+   <a href="https://www.instagram.com/rakshakx.official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==&igsi=ZDNlZDc0MzIxNw=="
+   target="_blank"
+   rel="noopener noreferrer">
+
+    Contact on Instagram
+
+   </a>
+
+</nav>
+
+
+<!-- ========================================================= -->
+<!-- MOBILE NAVIGATION -->
+<!-- ========================================================= -->
+
+<nav
+class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-surface-container/10 backdrop-blur-[20px] border-b border-white/10 md:hidden">
+
+    <a
+    class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface text-[20px] tracking-tighter"
+    href="index.html">
+
+        NS Visions
+
+    </a>
+
+
+    <button
+    id="mobileMenuBtn"
+    class="text-white">
+
+        <span class="material-symbols-outlined">
+            menu
+        </span>
+
+    </button>
+
+</nav>
+
+
+<!-- ========================================================= -->
+<!-- MOBILE MENU -->
+<!-- ========================================================= -->
+
+<div
+id="mobileMenu"
+class="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl hidden md:hidden">
+
+    <div class="h-full flex flex-col items-center justify-center gap-8">
+
+        <a
+        href="vision.html"
+        class="mobile-nav-link text-white font-label-caps text-label-caps">
+
+            VISION
+
+        </a>
+
+        <a
+        href="founder.html"
+        class="mobile-nav-link text-white font-label-caps text-label-caps">
+
+            FOUNDER
+
+        </a>
+
+        <a
+        href="rakshakx.html"
+        class="mobile-nav-link text-white font-label-caps text-label-caps">
+
+            RAKSHAKX
+
+        </a>
+
+        <a
+        href="contact.html"
+        class="mobile-nav-link text-primary font-label-caps text-label-caps">
+
+            CONTACT
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<main>
+
+<!-- ========================================================= -->
+<!-- HERO -->
+<!-- ========================================================= -->
+
+<section
+class="relative min-h-screen flex items-center pt-24 pb-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter w-full relative z-10">
+
+        <div
+        class="flex flex-col justify-center space-y-8 max-w-2xl reveal-on-scroll visible">
+
+            <p
+            class="font-label-caps text-label-caps text-primary tracking-widest uppercase opacity-70">
+
+                CONTACT US
+
+            </p>
+
+
+            <h1
+            class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-white text-glow leading-tight glitch-anim">
+
+                LET'S BUILD
+                <br/>
+
+                <span class="text-surface-tint">
+                    WHAT'S NEXT
+                </span>
+
+            </h1>
+
+
+            <p
+            class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+
+                Direct communication channel to the core team.
+                For inquiries regarding the RakshakX ecosystem,
+                strategic partnerships, or general support.
+
+            </p>
+
+
+            <div class="flex flex-col sm:flex-row gap-4 pt-4">
+
+                <!-- EMAIL -->
+
+                <a
+                class="magnetic-btn group bg-white/10 hover:bg-white/15 border border-white/20 text-white px-8 py-4 rounded-full font-label-caps text-label-caps flex items-center justify-center gap-3 transition-all duration-300"
+                href="mailto:rakshakx.team@gmail.com">
+
+                    <span
+                    class="material-symbols-outlined group-hover:scale-110 transition-transform">
+
+                        mail
+
+                    </span>
+
+                    EMAIL NS VISIONS
+
+                </a>
+
+
+                <!-- INSTAGRAM -->
+
+                <a
+                class="magnetic-btn group border border-white/10 hover:border-white/30 text-white px-8 py-4 rounded-full font-label-caps text-label-caps flex items-center justify-center gap-3 transition-all duration-300"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                    <span
+                    class="material-symbols-outlined group-hover:scale-110 transition-transform">
+
+                        photo_camera
+
+                    </span>
+
+                    CONNECT ON INSTAGRAM
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ANIMATED ORB -->
+
+        <div
+        class="relative h-[50vh] lg:h-auto flex items-center justify-center lg:justify-end reveal-on-scroll visible"
+        style="transition-delay: 200ms;">
+
+            <div
+            class="w-full max-w-md aspect-square rounded-full border border-white/5 bg-gradient-to-tr from-white/5 to-transparent relative animate-[spin_60s_linear_infinite] flex items-center justify-center before:content-[''] before:absolute before:inset-4 before:border before:border-white/10 before:rounded-full before:animate-[spin_40s_linear_infinite_reverse]">
+
+                <div
+                class="w-1/2 h-1/2 rounded-full bg-accent/20 blur-[60px] absolute mix-blend-screen">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- DIRECT CONTACT -->
+<!-- ========================================================= -->
+
+<section
+class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+
+    <div
+    class="glass-panel rounded-3xl p-8 md:p-16 flex flex-col items-center justify-center text-center space-y-8 reveal-on-scroll relative overflow-hidden group visible">
+
+        <div
+        class="absolute inset-0 bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none">
+        </div>
+
+
+        <span
+        class="material-symbols-outlined text-4xl text-surface-tint opacity-50">
+
+            alternate_email
+
+        </span>
+
+
+        <h2
+        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white break-all">
+
+            rakshakx.team@gmail.com
+
+        </h2>
+
+
+        <div class="flex gap-4 relative z-10">
+
+            <button
+            class="magnetic-btn border border-white/10 hover:border-white/30 bg-black/40 px-6 py-3 rounded-full font-label-caps text-label-caps flex items-center gap-2 transition-all duration-300"
+            id="copyEmailBtn">
+
+                <span class="material-symbols-outlined text-[16px]">
+                    content_copy
+                </span>
+
+                <span id="copyText">
+                    COPY EMAIL
+                </span>
+
+            </button>
+
+
+            <a
+            class="magnetic-btn border border-white/10 hover:border-white/30 bg-white text-black px-6 py-3 rounded-full font-label-caps text-label-caps flex items-center gap-2 transition-all duration-300"
+            href="mailto:rakshakx.team@gmail.com">
+
+                <span class="material-symbols-outlined text-[16px]">
+                    open_in_new
+                </span>
+
+                OPEN MAIL APP
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- SERVICES -->
+<!-- ========================================================= -->
+
+<section
+class="py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- INSTAGRAM -->
+
+        <div
+        class="glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center space-y-6 md:row-span-2 reveal-on-scroll group relative overflow-hidden visible">
+
+            <div
+            class="absolute top-4 left-4 text-[10px] font-label-caps text-surface-tint opacity-50">
+
+                NS VISIONS
+
+            </div>
+
+
+            <div
+            class="absolute top-4 right-4 text-[10px] font-label-caps text-surface-tint opacity-50 flex items-center gap-1">
+
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+
+                CONNECT
+
+            </div>
+
+
+            <div
+            class="absolute bottom-4 left-4 text-[10px] font-label-caps text-surface-tint opacity-50">
+
+                SCAN
+
+            </div>
+
+
+            <h3
+            class="font-headline-lg-mobile text-headline-lg-mobile text-white text-[24px]">
+
+                SCAN TO CONNECT
+
+            </h3>
+
+
+            <div
+            class="relative p-4 bg-white rounded-xl shadow-[0_0_30px_rgba(255,255,255,0.1)] group-hover:scale-105 transition-transform duration-700">
+
+                <img
+                alt="Instagram QR Code"
+                class="w-[200px] h-[200px] object-cover pointer-events-none"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC89NwJMr4zrkN4QbKk0BU8YEA0kj26IiTPH809iT-DUrnePrCw24dEx2l1rVFjeUV8k-AHFd3L3HRG7Jz1m23VqxaxzRNpVerYALROzTBB5LmEvV_Pcr9ff96aZ7egF4JkPljfFBUXf4h9nwK98IVyAAgkhDuatS6my9dcjiYmLe16ZOGTnZqi2yVxMylN0p9fAP1Ty6GNuzcG-7qWF9UNpr9HOcWaMg_jjW5H2zQTsw_v2esORdM0I3XzvwY25kTBn7A"/>
+
+            </div>
+
+
+            <p
+            class="font-body-md text-body-md text-on-surface-variant max-w-[200px]">
+
+                Access exclusive updates and behind-the-scenes content.
+
+            </p>
+
+        </div>
+
+
+        <!-- GENERAL -->
+
+        <div
+        class="glass-panel rounded-2xl p-6 flex flex-col justify-between reveal-on-scroll visible"
+        style="transition-delay:100ms;">
+
+            <div
+            class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+
+                <span class="material-symbols-outlined text-white/70">
+                    forum
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4
+                class="font-label-caps text-label-caps text-white mb-2">
+
+                    GENERAL INQUIRIES
+
+                </h4>
+
+
+                <p
+                class="font-body-md text-body-md text-on-surface-variant text-sm">
+
+                    General questions about NS Visions and our overarching mission.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RAKSHAKX -->
+
+        <div
+        class="glass-panel rounded-2xl p-6 flex flex-col justify-between reveal-on-scroll relative overflow-hidden visible"
+        style="transition-delay:200ms;">
+
+            <div
+            class="absolute -right-4 -bottom-4 w-32 h-32 bg-accent/10 blur-[30px] rounded-full">
+            </div>
+
+
+            <div
+            class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-6 relative z-10">
+
+                <span
+                class="material-symbols-outlined text-white/70">
+
+                    shield
+
+                </span>
+
+            </div>
+
+
+            <div class="relative z-10">
+
+                <h4
+                class="font-label-caps text-label-caps text-white mb-2">
+
+                    RAKSHAKX SUPPORT
+
+                </h4>
+
+
+                <p
+                class="font-body-md text-body-md text-on-surface-variant text-sm">
+
+                    Technical support and ecosystem inquiries for RakshakX.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COLLABORATION -->
+
+        <div
+        class="glass-panel rounded-2xl p-6 flex flex-col justify-between reveal-on-scroll visible"
+        style="transition-delay:150ms;">
+
+            <div
+            class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+
+                <span class="material-symbols-outlined text-white/70">
+                    handshake
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4
+                class="font-label-caps text-label-caps text-white mb-2">
+
+                    COLLABORATION
+
+                </h4>
+
+
+                <p
+                class="font-body-md text-body-md text-on-surface-variant text-sm">
+
+                    Partnerships, press, and strategic alignment opportunities.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+
+        <div
+        class="glass-panel rounded-2xl p-6 flex flex-col justify-between reveal-on-scroll visible"
+        style="transition-delay:250ms;">
+
+            <div
+            class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+
+                <span class="material-symbols-outlined text-white/70">
+                    rate_review
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <h4
+                class="font-label-caps text-label-caps text-white mb-2">
+
+                    FEEDBACK
+
+                </h4>
+
+
+                <p
+                class="font-body-md text-body-md text-on-surface-variant text-sm">
+
+                    We iterate based on reality. Share your system feedback.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- FOUNDER HUB -->
+<!-- ========================================================= -->
+
+<section
+class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative">
+
+    <div
+    class="absolute left-1/2 top-0 w-px h-24 bg-gradient-to-b from-transparent to-white/20 -translate-x-1/2">
+    </div>
+
+
+    <div
+    class="text-center max-w-3xl mx-auto space-y-12 reveal-on-scroll visible">
+
+        <div>
+
+            <h2
+            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">
+
+                WE'RE JUST A MESSAGE AWAY.
+
+            </h2>
+
+
+            <p
+            class="font-body-lg text-body-lg text-on-surface-variant">
+
+                Led by MD SHAFIULLAH (SAIF), Founder & CEO.
+                Driven by innovation, secured by purpose.
+
+            </p>
+
+        </div>
+
+
+        <div
+        class="flex flex-col sm:flex-row items-center justify-center gap-6">
+
+            <a
+            class="font-label-caps text-label-caps text-white border-b border-white/30 pb-1 hover:border-white transition-colors flex items-center gap-2 magnetic-btn"
+            href="founder.html">
+
+                MEET THE FOUNDER
+
+                <span class="material-symbols-outlined text-[16px]">
+                    arrow_forward
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ========================================================= -->
+<!-- FOOTER -->
+<!-- ========================================================= -->
+
+<footer
+class="w-full py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-gutter border-t border-white/5 bg-background dark:bg-background z-10 relative">
+
+    <div
+    class="flex flex-col items-center md:items-start gap-2">
+
+        <a
+        href="index.html"
+        class="font-headline-lg text-headline-lg text-on-surface text-[20px] font-bold">
+
+            NS Visions
+
+        </a>
+
+
+        <p
+        class="font-body-md text-body-md text-on-surface-variant text-sm">
+
+            © 2026 NS Visions. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+
+    <!-- ONLY PRIVACY POLICY -->
+
+    <div class="flex flex-wrap justify-center items-center gap-6">
+
+        <a
+        class="font-label-caps text-label-caps text-on-surface-variant hover:text-white transition-colors magnetic-btn"
+        href="privacy.html">
+
+            Privacy Policy
+
+        </a>
+
+
+        <span
+        class="font-label-caps text-label-caps text-on-surface-variant opacity-50">
+
+            Contact: rakshakx.team@gmail.com
+
+        </span>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* ========================================================= */
+/* CURSOR */
+/* ========================================================= */
+
+document.addEventListener('mousemove', (e) => {
+
+    requestAnimationFrame(() => {
+
+        document.documentElement.style.setProperty(
+            '--mouse-x',
+            `${e.clientX}px`
+        );
+
+        document.documentElement.style.setProperty(
+            '--mouse-y',
+            `${e.clientY}px`
+        );
+
+    });
+
+});
+
+
+/* ========================================================= */
+/* CURSOR HOVER */
+/* ========================================================= */
+
+const interactibles =
+    document.querySelectorAll(
+        'a, button, .glass-panel, .magnetic-btn'
+    );
+
+
+interactibles.forEach(el => {
+
+    el.addEventListener('mouseenter', () => {
+
+        document.body.classList.add('cursor-hover');
+
+    });
+
+
+    el.addEventListener('mouseleave', () => {
+
+        document.body.classList.remove('cursor-hover');
+
+    });
+
+});
+
+
+/* ========================================================= */
+/* MAGNETIC BUTTON */
+/* ========================================================= */
+
+const magneticBtns =
+    document.querySelectorAll('.magnetic-btn');
+
+
+magneticBtns.forEach(btn => {
+
+    btn.addEventListener('mousemove', (e) => {
+
+        const rect =
+            btn.getBoundingClientRect();
+
+        const x =
+            e.clientX -
+            rect.left -
+            rect.width / 2;
+
+        const y =
+            e.clientY -
+            rect.top -
+            rect.height / 2;
+
+        btn.classList.add(
+            'js-magnetic-active'
+        );
+
+        btn.style.transform =
+            `translate(${x * 0.4}px, ${y * 0.4}px) scale(1.05)`;
+
+    });
+
+
+    btn.addEventListener('mouseleave', () => {
+
+        btn.classList.remove(
+            'js-magnetic-active'
+        );
+
+        btn.style.transform = '';
+
+    });
+
+});
+
+
+/* ========================================================= */
+/* GLASS PANEL 3D TILT */
+/* ========================================================= */
+
+const glassPanels =
+    document.querySelectorAll('.glass-panel');
+
+
+glassPanels.forEach(panel => {
+
+    panel.addEventListener('mousemove', (e) => {
+
+        const rect =
+            panel.getBoundingClientRect();
+
+        const x =
+            e.clientX - rect.left;
+
+        const y =
+            e.clientY - rect.top;
+
+
+        panel.style.setProperty(
+            '--card-x',
+            `${x}px`
+        );
+
+        panel.style.setProperty(
+            '--card-y',
+            `${y}px`
+        );
+
+
+        const centerX =
+            rect.width / 2;
+
+        const centerY =
+            rect.height / 2;
+
+
+        const tiltX =
+            ((y - centerY) / centerY) * -12;
+
+        const tiltY =
+            ((x - centerX) / centerX) * 12;
+
+
+        panel.classList.add(
+            'js-magnetic-active'
+        );
+
+
+        panel.style.transform =
+            `perspective(1200px)
+             rotate3d(1,0,0,${tiltX}deg)
+             rotate3d(0,1,0,${tiltY}deg)
+             scale3d(1.02,1.02,1.02)`;
+
+    });
+
+
+    panel.addEventListener('mouseleave', () => {
+
+        panel.classList.remove(
+            'js-magnetic-active'
+        );
+
+        panel.style.transform = '';
+
+    });
+
+});
+
+
+/* ========================================================= */
+/* SCROLL REVEAL */
+/* ========================================================= */
+
+const observerOptions = {
+
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+
+};
+
+
+const observer =
+    new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'visible'
+                    );
+
+                    observer.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+        observerOptions
+    );
+
+
+document
+    .querySelectorAll('.reveal-on-scroll')
+    .forEach(el => {
+
+        observer.observe(el);
+
+    });
+
+
+/* ========================================================= */
+/* COPY EMAIL */
+/* ========================================================= */
+
+const copyBtn =
+    document.getElementById(
+        'copyEmailBtn'
+    );
+
+const copyText =
+    document.getElementById(
+        'copyText'
+    );
+
+const emailToCopy =
+    'rakshakx.team@gmail.com';
+
+
+if (copyBtn) {
+
+    copyBtn.addEventListener(
+        'click',
+        async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    emailToCopy
+                );
+
+
+                const originalText =
+                    copyText.innerText;
+
+
+                copyText.innerText =
+                    'COPIED!';
+
+
+                copyBtn.classList.add(
+                    'bg-white/20',
+                    'border-white/50'
+                );
+
+
+                setTimeout(() => {
+
+                    copyText.innerText =
+                        originalText;
+
+                    copyBtn.classList.remove(
+                        'bg-white/20',
+                        'border-white/50'
+                    );
+
+                }, 2000);
+
+
+            } catch (err) {
+
+                console.error(
+                    'Failed to copy!',
+                    err
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* ========================================================= */
+/* MOBILE MENU */
+/* ========================================================= */
+
+const mobileMenuBtn =
+    document.getElementById(
+        'mobileMenuBtn'
+    );
+
+const mobileMenu =
+    document.getElementById(
+        'mobileMenu'
+    );
+
+
+if (mobileMenuBtn && mobileMenu) {
+
+    mobileMenuBtn.addEventListener(
+        'click',
+        () => {
+
+            mobileMenu.classList.toggle(
+                'hidden'
+            );
+
+        }
+    );
+
+
+    document
+        .querySelectorAll('.mobile-nav-link')
+        .forEach(link => {
+
+            link.addEventListener(
+                'click',
+                () => {
+
+                    mobileMenu.classList.add(
+                        'hidden'
+                    );
+
+                }
+            );
+
+        });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html class="dark" lang="en" style="scroll-behavior: smooth;">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RakshakX - Privacy Policy</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "secondary-fixed": "#e5e2e1",
+                "surface-dim": "#131313",
+                "on-primary": "#303030",
+                "inverse-surface": "#e2e2e2",
+                "surface-container-lowest": "#0e0e0e",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "on-secondary-fixed-variant": "#474646",
+                "surface-container-low": "#1b1b1b",
+                "background": "#131313",
+                "on-secondary-fixed": "#1c1b1b",
+                "error": "#ffb4ab",
+                "surface-container": "#1f1f1f",
+                "primary-fixed": "#e2e2e2",
+                "surface-container-highest": "#353535",
+                "primary-container": "#000000",
+                "on-error-container": "#ffdad6",
+                "inverse-on-surface": "#303030",
+                "surface": "#131313",
+                "on-surface-variant": "#cfc4c5",
+                "primary": "#c6c6c6",
+                "on-error": "#690005",
+                "secondary-container": "#4a4949",
+                "surface-tint": "#c6c6c6",
+                "on-secondary-container": "#bab8b7",
+                "secondary-fixed-dim": "#c9c6c5",
+                "on-secondary": "#313030",
+                "on-tertiary": "#313030",
+                "tertiary-fixed": "#e5e2e1",
+                "secondary": "#c9c6c5",
+                "primary-fixed-dim": "#c6c6c6",
+                "inverse-primary": "#5e5e5e",
+                "on-tertiary-fixed-variant": "#474646",
+                "outline-variant": "#4c4546",
+                "tertiary": "#c8c6c5",
+                "primary-fixed": "#e2e2e2",
+                "on-primary-fixed": "#1b1b1b",
+                "outline": "#988e90",
+                "surface-bright": "#393939",
+                "on-tertiary-fixed": "#1c1b1b",
+                "on-surface": "#e2e2e2",
+                "tertiary-container": "#000000",
+                "on-primary-container": "#757575",
+                "on-primary-fixed-variant": "#474747",
+                "on-background": "#e2e2e2",
+                "error-container": "#93000a",
+                "surface-variant": "#353535",
+                "on-tertiary-container": "#767575",
+                "surface-container-high": "#2a2a2a"
+            },
+
+            borderRadius: {
+                DEFAULT: "0.125rem",
+                lg: "0.25rem",
+                xl: "0.5rem",
+                full: "0.75rem"
+            },
+
+            spacing: {
+                "margin-desktop": "64px",
+                "margin-mobile": "20px",
+                "container-max": "1440px",
+                "unit": "8px",
+                "gutter": "24px"
+            },
+
+            fontFamily: {
+                "body-lg": ["Inter"],
+                "label-caps": ["JetBrains Mono"],
+                "body-md": ["Inter"],
+                "headline-lg": ["Sora"],
+                "display-xl": ["Sora"],
+                "display-xl-mobile": ["Sora"],
+                "headline-lg-mobile": ["Sora"]
+            },
+
+            fontSize: {
+                "body-lg": [
+                    "18px",
+                    {
+                        lineHeight: "28px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "label-caps": [
+                    "12px",
+                    {
+                        lineHeight: "16px",
+                        letterSpacing: "0.1em",
+                        fontWeight: "500"
+                    }
+                ],
+
+                "body-md": [
+                    "16px",
+                    {
+                        lineHeight: "24px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "headline-lg": [
+                    "48px",
+                    {
+                        lineHeight: "56px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "display-xl": [
+                    "84px",
+                    {
+                        lineHeight: "90px",
+                        letterSpacing: "-0.04em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "display-xl-mobile": [
+                    "48px",
+                    {
+                        lineHeight: "52px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "headline-lg-mobile": [
+                    "32px",
+                    {
+                        lineHeight: "38px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ]
+            }
+        }
+    }
+};
+</script>
+
+<style>
+body {
+    background-color: #131313;
+    color: #e2e2e2;
+    cursor: none;
+    overflow-x: hidden;
+}
+
+/* Particle Field */
+#particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(198, 198, 198, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 20s infinite linear;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* Cursor */
+#cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(198, 198, 198, 0.15) 0%,
+        rgba(198, 198, 198, 0) 70%
+    );
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+    mix-blend-mode: screen;
+}
+
+#custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #c6c6c6;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.2s ease,
+        height 0.2s ease,
+        background-color 0.2s ease;
+    box-shadow: 0 0 10px rgba(198, 198, 198, 0.8);
+}
+
+#custom-cursor.hover {
+    width: 48px;
+    height: 48px;
+    background-color: transparent;
+    border: 1px solid rgba(198, 198, 198, 0.5);
+    box-shadow: none;
+    backdrop-filter: invert(1);
+}
+
+#cursor-trail.hover {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(
+        circle,
+        rgba(198, 198, 198, 0.25) 0%,
+        rgba(198, 198, 198, 0) 70%
+    );
+}
+
+/* Glass */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 4px 24px rgba(0, 0, 0, 0.5);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+        800px circle at var(--mouse-x) var(--mouse-y),
+        rgba(198, 198, 198, 0.4),
+        transparent 40%
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 12px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Blur Animation */
+.blur-in {
+    opacity: 0;
+    filter: blur(30px);
+    transform:
+        scale(0.9)
+        translate3d(0, 60px, -100px)
+        rotateX(10deg);
+
+    transition:
+        opacity 1.5s cubic-bezier(0.19, 1, 0.22, 1),
+        filter 1.5s cubic-bezier(0.19, 1, 0.22, 1),
+        transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+
+    transform-style: preserve-3d;
+    will-change: transform, opacity, filter;
+}
+
+.blur-in.visible {
+    opacity: 1;
+    filter: blur(0);
+    transform:
+        scale(1)
+        translate3d(0, 0, 0)
+        rotateX(0deg);
+}
+
+/* Stagger */
+.stagger-item {
+    opacity: 0;
+    transform: translateX(-20px);
+
+    transition:
+        opacity 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+        transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.blur-in.visible .stagger-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Typography */
+.letter-anim {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px) rotateX(-90deg);
+
+    animation:
+        textReveal 1.2s cubic-bezier(0.19, 1, 0.22, 1)
+        forwards;
+
+    transform-origin: bottom;
+}
+
+.heading-container {
+    letter-spacing: -0.05em;
+
+    animation:
+        trackingExpand 2s cubic-bezier(0.19, 1, 0.22, 1)
+        forwards;
+}
+
+@keyframes textReveal {
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) rotateX(0deg);
+    }
+}
+
+@keyframes trackingExpand {
+    to {
+        letter-spacing: -0.02em;
+    }
+}
+
+/* Pulse */
+@keyframes pulse-glow {
+    0%,
+    100% {
+        text-shadow: 0 0 10px rgba(198, 198, 198, 0.2);
+        transform: scale(1);
+    }
+
+    50% {
+        text-shadow: 0 0 25px rgba(198, 198, 198, 0.9);
+        transform: scale(1.05);
+    }
+}
+
+.icon-pulse {
+    animation: pulse-glow 3s infinite ease-in-out;
+    display: inline-block;
+}
+
+/* Tilt */
+.tilt-card-wrapper {
+    perspective: 1500px;
+    transform-style: preserve-3d;
+}
+
+.tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+}
+
+.tilt-content {
+    transform: translateZ(30px);
+    transition: transform 0.3s ease-out;
+}
+
+.tilt-card:hover .tilt-content {
+    transform: translateZ(50px);
+}
+
+/* Magnetic */
+.magnetic-link {
+    display: inline-block;
+    transition:
+        transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+        color 0.3s ease;
+}
+
+/* Glow */
+.bg-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 150vw;
+    height: 150vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(198, 198, 198, 0.03) 0%,
+            transparent 50%
+        );
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .blur-in,
+    .letter-anim,
+    .heading-container,
+    .stagger-item,
+    .particle,
+    .icon-pulse {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        letter-spacing: -0.02em !important;
+    }
+
+    .tilt-card,
+    .tilt-content {
+        transform: none !important;
+    }
+
+    #custom-cursor,
+    #cursor-trail,
+    #particles-bg {
+        display: none;
+    }
+
+    body {
+        cursor: auto;
+    }
+}
+</style>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col relative font-body-md text-body-md">
+
+<!-- Background -->
+<div id="particles-bg"></div>
+
+<div id="cursor-trail"></div>
+<div id="custom-cursor"></div>
+
+<div class="bg-glow" id="parallax-glow"></div>
+
+<!-- MAIN -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-32 relative z-10 flex flex-col md:flex-row gap-12">
+
+<!-- SIDEBAR -->
+<aside class="w-full md:w-64 shrink-0 relative z-20">
+
+<div class="sticky top-32 glass-panel rounded-xl p-6 hidden md:block shadow-2xl">
+
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase tracking-widest">
+Protocol Index
+</h3>
+
+<nav class="flex flex-col gap-4">
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#info-collect">
+Information We Collect
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#how-use">
+How We Use Information
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#data-storage">
+Data Storage
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#data-sharing">
+Data Sharing
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#user-control">
+User Control
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#data-security">
+Data Security
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#children">
+Children's Privacy
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#changes">
+Changes to Policy
+</a>
+
+<a class="magnetic-link text-on-surface/60 hover:text-primary text-sm font-medium interactive"
+href="#contact">
+Contact Us
+</a>
+
+</nav>
+</div>
+</aside>
+
+
+<!-- CONTENT -->
+<div class="flex-1 max-w-4xl flex flex-col gap-24">
+
+
+<!-- HERO -->
+<section class="blur-in pt-12 md:pt-24 pb-12 border-b border-white/5 visible">
+
+<div class="inline-block px-3 py-1 glass-panel rounded-full mb-6 interactive">
+
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">
+Last Updated: June 2026
+</span>
+
+</div>
+
+<h1
+class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface mb-8 heading-container"
+id="main-heading"
+>
+<span class="letter-anim" style="animation-delay:0.05s;">P</span>
+<span class="letter-anim" style="animation-delay:0.1s;">R</span>
+<span class="letter-anim" style="animation-delay:0.15s;">I</span>
+<span class="letter-anim" style="animation-delay:0.2s;">V</span>
+<span class="letter-anim" style="animation-delay:0.25s;">A</span>
+<span class="letter-anim" style="animation-delay:0.3s;">C</span>
+<span class="letter-anim" style="animation-delay:0.35s;">Y</span>
+<span class="letter-anim" style="animation-delay:0.4s;"> </span>
+<span class="letter-anim" style="animation-delay:0.45s;">P</span>
+<span class="letter-anim" style="animation-delay:0.5s;">O</span>
+<span class="letter-anim" style="animation-delay:0.55s;">L</span>
+<span class="letter-anim" style="animation-delay:0.6s;">I</span>
+<span class="letter-anim" style="animation-delay:0.65s;">C</span>
+<span class="letter-anim" style="animation-delay:0.7s;">Y</span>
+</h1>
+
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl stagger-item"
+style="transition-delay:0.8s;">
+
+RakshakX is a personal safety application designed to help users quickly alert trusted contacts during emergency situations. The app provides SOS alerts, live location sharing, voice-activated emergency assistance, emergency calling, and video recording features.
+
+</p>
+</section>
+
+
+<!-- INFORMATION WE COLLECT -->
+<section class="blur-in scroll-mt-32 visible" id="info-collect">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8 stagger-item"
+style="transition-delay:0.1s;">
+
+Information We Collect
+
+</h2>
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+
+<!-- ACCOUNT -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.2s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+person
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Account Information
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+When you create an account, we may collect your email address and authentication information required to securely access the application.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- CONTACTS -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.3s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+contacts
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Emergency Contacts
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+RakshakX allows users to save up to five emergency contacts. We may store contact names and phone numbers for emergency communication features.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- LOCATION -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.4s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+location_on
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Location Information
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+RakshakX accesses device location to share live location during SOS events, provide tracking functionality, and help trusted contacts locate users during emergencies.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- CAMERA -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.5s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+videocam
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Camera Access
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+RakshakX may access the device camera during SOS activation to record emergency video footage and allow users to share emergency recordings through WhatsApp. Video recording is only activated during SOS events initiated by the user.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- MICROPHONE -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.6s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+mic
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Microphone Access
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+RakshakX uses microphone access to process voice commands, detect SOS voice triggers, and enable communication with the Rakshak Assistant.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- SMS CALL -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.7s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+call
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+SMS & Call Access
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+RakshakX may access SMS and calling features to send emergency alert messages, contact saved emergency contacts during SOS situations, and support emergency communication features.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- SUBSCRIPTION -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.8s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+payments
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Subscription Information
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+We may store subscription status, premium membership details, and payment-related status information.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<!-- ASSISTANT -->
+<div class="tilt-card-wrapper stagger-item" style="transition-delay:0.9s;">
+
+<div class="glass-card p-6 rounded-xl interactive tilt-card h-full">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-4">
+
+<span class="material-symbols-outlined text-primary">
+smart_toy
+</span>
+
+<h3 class="font-label-caps text-label-caps text-on-surface">
+Rakshak Assistant Data
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant text-sm">
+When users interact with the Rakshak Assistant, conversations and commands may be stored securely to provide assistant functionality, maintain conversation history, improve user experience, troubleshoot technical issues, and maintain service reliability.
+</p>
+
+<p class="text-primary text-sm mt-4 font-medium">
+These conversations are not used for AI model training.
+</p>
+
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- HOW WE USE -->
+<section class="blur-in scroll-mt-32 visible" id="how-use">
+
+<div class="tilt-card-wrapper">
+
+<div class="glass-card p-8 rounded-2xl relative interactive tilt-card">
+
+<div class="tilt-content">
+
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6 relative z-10">
+
+How We Use Information
+
+</h2>
+
+<p class="text-on-surface-variant mb-4 relative z-10">
+We use collected information to:
+</p>
+
+<ul class="list-disc list-inside text-on-surface-variant space-y-2 relative z-10 ml-4">
+
+<li>Provide SOS emergency services.</li>
+
+<li>Share emergency alerts and live location.</li>
+
+<li>Enable voice command functionality.</li>
+
+<li>Manage subscriptions and premium features.</li>
+
+<li>Maintain app security and performance.</li>
+
+<li>Improve application reliability and user experience.</li>
+
+</ul>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- DATA STORAGE -->
+<section class="blur-in scroll-mt-32 visible" id="data-storage">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
+
+Data Storage
+
+</h2>
+
+<div class="tilt-card-wrapper">
+
+<div class="glass-card p-8 rounded-2xl border-l-4 border-l-primary interactive tilt-card">
+
+<div class="tilt-content">
+
+<div class="flex items-center gap-3 mb-6">
+
+<span class="material-symbols-outlined text-primary text-3xl">
+cloud
+</span>
+
+<h3 class="font-label-caps text-label-caps text-primary uppercase">
+Firebase Infrastructure
+</h3>
+
+</div>
+
+<p class="text-on-surface-variant mb-6">
+
+RakshakX uses Firebase services to securely store and manage application data.
+
+</p>
+
+<p class="text-on-surface-variant mb-4">
+Stored information may include:
+</p>
+
+<ul class="list-disc list-inside text-on-surface-variant space-y-2 ml-4">
+
+<li>Email address</li>
+
+<li>Emergency contact information</li>
+
+<li>SOS status information</li>
+
+<li>Subscription information</li>
+
+<li>Voice command records</li>
+
+<li>Rakshak Assistant conversation history</li>
+
+</ul>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- DATA SHARING -->
+<section class="blur-in scroll-mt-32 visible" id="data-sharing">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
+
+Data Sharing
+
+</h2>
+
+<p class="font-body-lg text-body-lg text-on-surface mb-6 font-semibold">
+
+RakshakX does not sell, rent, or trade user data.
+
+</p>
+
+<div class="grid gap-4">
+
+
+<div class="glass-card p-5 rounded-xl interactive">
+
+<div class="flex gap-4">
+
+<span class="material-symbols-outlined text-primary">
+check_circle
+</span>
+
+<div>
+
+<h4 class="font-medium text-on-surface mb-1">
+Emergency Contacts
+</h4>
+
+<p class="text-sm text-on-surface-variant">
+Information may be shared with emergency contacts when an SOS event is activated.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<div class="glass-card p-5 rounded-xl interactive">
+
+<div class="flex gap-4">
+
+<span class="material-symbols-outlined text-primary">
+check_circle
+</span>
+
+<div>
+
+<h4 class="font-medium text-on-surface mb-1">
+WhatsApp
+</h4>
+
+<p class="text-sm text-on-surface-variant">
+Emergency recordings may be shared through WhatsApp when the user chooses to do so.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<div class="glass-card p-5 rounded-xl interactive">
+
+<div class="flex gap-4">
+
+<span class="material-symbols-outlined text-primary">
+check_circle
+</span>
+
+<div>
+
+<h4 class="font-medium text-on-surface mb-1">
+Firebase Services
+</h4>
+
+<p class="text-sm text-on-surface-variant">
+Information may be processed through Firebase services required for application functionality.
+</p>
+
+</div>
+</div>
+</div>
+
+
+<div class="glass-card p-5 rounded-xl interactive">
+
+<div class="flex gap-4">
+
+<span class="material-symbols-outlined text-primary">
+gavel
+</span>
+
+<div>
+
+<h4 class="font-medium text-on-surface mb-1">
+Legal Requirements
+</h4>
+
+<p class="text-sm text-on-surface-variant">
+Information may be disclosed when required by law or legal process.
+</p>
+
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- USER CONTROL -->
+<section class="blur-in scroll-mt-32 visible" id="user-control">
+
+<div class="tilt-card-wrapper">
+
+<div class="glass-card p-8 rounded-2xl interactive tilt-card">
+
+<div class="tilt-content">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">
+
+User Control
+
+</h2>
+
+<p class="text-on-surface-variant mb-6">
+
+Users maintain control over their information and application settings.
+
+</p>
+
+<ul class="list-disc list-inside text-on-surface-variant space-y-2 ml-4">
+
+<li>Update emergency contacts.</li>
+
+<li>Modify account information.</li>
+
+<li>Start or stop SOS services.</li>
+
+<li>Delete the application from their device.</li>
+
+<li>Request deletion of account data by contacting support.</li>
+
+</ul>
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- DATA SECURITY -->
+<section class="blur-in scroll-mt-32 visible" id="data-security">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
+
+Data Security
+
+</h2>
+
+<div class="glass-card p-8 rounded-2xl interactive">
+
+<div class="flex items-start gap-5">
+
+<span class="material-symbols-outlined text-primary text-4xl">
+lock
+</span>
+
+<div>
+
+<p class="text-on-surface-variant leading-7">
+
+We take reasonable security measures to protect user information against unauthorized access, disclosure, alteration, or misuse.
+
+</p>
+
+<p class="text-on-surface-variant leading-7 mt-4">
+
+However, no method of electronic storage or internet transmission is completely secure, and absolute security cannot be guaranteed.
+
+</p>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CHILDREN -->
+<section class="blur-in scroll-mt-32 visible" id="children">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
+
+Children's Privacy
+
+</h2>
+
+<div class="glass-card p-8 rounded-2xl interactive">
+
+<div class="flex items-start gap-5">
+
+<span class="material-symbols-outlined text-primary text-4xl">
+child_care
+</span>
+
+<p class="text-on-surface-variant leading-7">
+
+RakshakX is not intended for children under 13 years of age.
+
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CHANGES -->
+<section class="blur-in scroll-mt-32 visible" id="changes">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
+
+Changes to This Policy
+
+</h2>
+
+<div class="glass-card p-8 rounded-2xl interactive">
+
+<div class="flex items-start gap-5">
+
+<span class="material-symbols-outlined text-primary text-4xl">
+edit_note
+</span>
+
+<p class="text-on-surface-variant leading-7">
+
+We may update this Privacy Policy from time to time. Updated versions will be made available through the application or related services.
+
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="blur-in scroll-mt-32 mb-24 visible" id="contact">
+
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
+
+Contact Us
+
+</h2>
+
+<div class="tilt-card-wrapper">
+
+<div class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center text-center interactive tilt-card">
+
+<div class="tilt-content flex flex-col items-center">
+
+<span class="material-symbols-outlined text-4xl text-primary mb-4">
+mail
+</span>
+
+<p class="text-on-surface-variant mb-2">
+If you have questions regarding this Privacy Policy, please contact:
+</p>
+
+<p class="font-label-caps text-label-caps text-on-surface mb-4">
+RakshakX Support
+</p>
+
+<a
+class="font-label-caps text-label-caps text-on-surface hover:text-primary transition-colors border-b border-primary/30 pb-1 interactive magnetic-link inline-block"
+href="mailto:rakshakx.team@gmail.com"
+>
+rakshakx.team@gmail.com
+</a>
+
+</div>
+</div>
+</div>
+
+</section>
+
+</div>
+</main>
+
+
+<!-- FOOTER -->
+<footer class="bg-surface-container-lowest w-full border-t border-white/5 bg-gradient-to-t from-black to-surface-container-lowest mt-auto relative z-20">
+
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter">
+
+<div class="font-headline-lg text-on-surface interactive tilt-card-wrapper inline-block">
+
+<div class="tilt-card">
+
+<div class="tilt-content">
+NS Visions
+</div>
+
+</div>
+
+</div>
+
+<div class="text-secondary-fixed-dim font-body-md text-body-md text-center md:text-left">
+
+© 2026 NS Visions. All Rights Reserved.
+
+</div>
+
+<nav class="flex gap-6">
+
+<a
+class="font-body-md text-body-md text-on-surface-variant hover:text-white opacity-80 hover:opacity-100 interactive magnetic-link"
+href="#"
+>
+Privacy
+</a>
+
+
+</nav>
+
+</div>
+</footer>
+
+
+<script>
+
+/* Reduced motion */
+const prefersReducedMotion =
+window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+if (!prefersReducedMotion) {
+
+    /* PARTICLES */
+
+    const particlesContainer =
+        document.getElementById('particles-bg');
+
+    const particleCount = 40;
+
+    for (let i = 0; i < particleCount; i++) {
+
+        const particle = document.createElement('div');
+
+        particle.classList.add('particle');
+
+        const size = Math.random() * 4 + 1;
+        const left = Math.random() * 100;
+        const delay = Math.random() * 20;
+        const duration = Math.random() * 15 + 15;
+
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${left}vw`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+
+        particlesContainer.appendChild(particle);
+    }
+
+
+    /* CURSOR */
+
+    const cursor =
+        document.getElementById('custom-cursor');
+
+    const cursorTrail =
+        document.getElementById('cursor-trail');
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+
+    let trailX = mouseX;
+    let trailY = mouseY;
+
+
+    document.addEventListener('mousemove', (e) => {
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        document
+            .querySelectorAll('.glass-card')
+            .forEach(card => {
+
+                const rect =
+                    card.getBoundingClientRect();
+
+                const x =
+                    e.clientX - rect.left;
+
+                const y =
+                    e.clientY - rect.top;
+
+                card.style.setProperty(
+                    '--mouse-x',
+                    `${x}px`
+                );
+
+                card.style.setProperty(
+                    '--mouse-y',
+                    `${y}px`
+                );
+
+            });
+
+    });
+
+
+    function animateCursor() {
+
+        let dxDot =
+            mouseX - cursorX;
+
+        let dyDot =
+            mouseY - cursorY;
+
+        cursorX += dxDot * 0.4;
+        cursorY += dyDot * 0.4;
+
+
+        let dxTrail =
+            mouseX - trailX;
+
+        let dyTrail =
+            mouseY - trailY;
+
+        trailX += dxTrail * 0.1;
+        trailY += dyTrail * 0.1;
+
+
+        cursor.style.transform =
+            `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+
+        cursorTrail.style.transform =
+            `translate3d(${trailX}px, ${trailY}px, 0) translate(-50%, -50%)`;
+
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+
+    /* CURSOR HOVER */
+
+    const interactives =
+        document.querySelectorAll('.interactive, a, button');
+
+    interactives.forEach(el => {
+
+        el.addEventListener('mouseenter', () => {
+
+            cursor.classList.add('hover');
+            cursorTrail.classList.add('hover');
+
+        });
+
+        el.addEventListener('mouseleave', () => {
+
+            cursor.classList.remove('hover');
+            cursorTrail.classList.remove('hover');
+
+        });
+
+    });
+
+
+    /* INTERSECTION OBSERVER */
+
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -15% 0px',
+        threshold: 0.1
+    };
+
+
+    const observer =
+        new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add('visible');
+
+                    } else {
+
+                        if (entry.boundingClientRect.top > 0) {
+
+                            entry.target.classList.remove('visible');
+
+                        }
+
+                    }
+
+                });
+
+            },
+            observerOptions
+        );
+
+
+    document
+        .querySelectorAll('.blur-in')
+        .forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+    /* 3D TILT */
+
+    const tiltCards =
+        document.querySelectorAll('.tilt-card');
+
+
+    tiltCards.forEach(card => {
+
+        card.addEventListener('mousemove', e => {
+
+            const rect =
+                card.getBoundingClientRect();
+
+            const x =
+                e.clientX - rect.left;
+
+            const y =
+                e.clientY - rect.top;
+
+            const centerX =
+                rect.width / 2;
+
+            const centerY =
+                rect.height / 2;
+
+            const rotateX =
+                ((y - centerY) / centerY) * -10;
+
+            const rotateY =
+                ((x - centerX) / centerX) * 10;
+
+            card.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+        });
+
+
+        card.addEventListener('mouseleave', () => {
+
+            card.style.transform =
+                `rotateX(0deg) rotateY(0deg)`;
+
+        });
+
+    });
+
+
+    /* MAGNETIC LINKS */
+
+    const magneticLinks =
+        document.querySelectorAll('.magnetic-link');
+
+
+    magneticLinks.forEach(link => {
+
+        link.addEventListener('mousemove', e => {
+
+            const rect =
+                link.getBoundingClientRect();
+
+            const x =
+                e.clientX -
+                rect.left -
+                rect.width / 2;
+
+            const y =
+                e.clientY -
+                rect.top -
+                rect.height / 2;
+
+            link.style.transform =
+                `translate3d(${x * 0.2}px, ${y * 0.2}px, 0)`;
+
+        });
+
+
+        link.addEventListener('mouseleave', () => {
+
+            link.style.transform =
+                'translate3d(0px, 0px, 0)';
+
+        });
+
+    });
+
+
+    /* PARALLAX */
+
+    window.addEventListener('scroll', () => {
+
+        const glow =
+            document.getElementById('parallax-glow');
+
+        const scrolled =
+            window.scrollY;
+
+        glow.style.transform =
+            `translate(-50%, calc(-50% + ${scrolled * 0.1}px))`;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

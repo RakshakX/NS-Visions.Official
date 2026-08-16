@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RakshakX — AI-Powered Safety App | NS Visions</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "on-secondary": "#313030",
+                "tertiary-container": "#000000",
+                "surface-dim": "#131313",
+                "secondary-fixed-dim": "#c9c6c5",
+                "surface": "#131313",
+                "on-tertiary-container": "#767575",
+                "on-error": "#690005",
+                "surface-container": "#1f1f1f",
+                "background": "#131313",
+                "outline": "#988e90",
+                "on-secondary-fixed": "#1c1b1b",
+                "surface-container-high": "#2a2a2a",
+                "on-secondary-fixed-variant": "#474646",
+                "secondary": "#c9c6c5",
+                "error-container": "#93000a",
+                "primary": "#c6c6c6",
+                "secondary-container": "#4a4949",
+                "surface-tint": "#c6c6c6",
+                "surface-variant": "#353535",
+                "on-tertiary": "#313030",
+                "on-primary-fixed": "#1b1b1b",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container-low": "#1b1b1b",
+                "tertiary-fixed": "#e5e2e1",
+                "error": "#ffb4ab",
+                "on-background": "#e2e2e2",
+                "on-tertiary-fixed": "#1c1b1b",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "on-secondary-container": "#bab8b7",
+                "surface-bright": "#393939",
+                "primary-fixed-dim": "#c6c6c6",
+                "inverse-primary": "#5e5e5e",
+                "on-primary-container": "#757575",
+                "outline-variant": "#4c4546",
+                "secondary-fixed": "#e5e2e1",
+                "on-primary-fixed-variant": "#474747",
+                "surface-container-highest": "#353535",
+                "primary-fixed": "#e2e2e2",
+                "inverse-surface": "#e2e2e2",
+                "on-primary": "#303030",
+                "on-error-container": "#ffdad6",
+                "on-surface": "#e2e2e2",
+                "inverse-on-surface": "#303030",
+                "primary-container": "#000000",
+                "on-surface-variant": "#cfc4c5",
+                "on-tertiary-fixed-variant": "#474646",
+                "tertiary": "#c8c6c5"
+            },
+
+            borderRadius: {
+                DEFAULT: "0.125rem",
+                lg: "0.25rem",
+                xl: "0.5rem",
+                full: "0.75rem"
+            },
+
+            spacing: {
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1440px",
+                "margin-mobile": "20px",
+                "unit": "8px"
+            },
+
+            fontFamily: {
+                "headline-lg-mobile": ["Sora"],
+                "body-md": ["Inter"],
+                "display-xl-mobile": ["Sora"],
+                "display-xl": ["Sora"],
+                "headline-lg": ["Sora"],
+                "label-caps": ["JetBrains Mono"],
+                "body-lg": ["Inter"]
+            },
+
+            fontSize: {
+                "headline-lg-mobile": [
+                    "32px",
+                    {
+                        lineHeight: "38px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "body-md": [
+                    "16px",
+                    {
+                        lineHeight: "24px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "display-xl-mobile": [
+                    "48px",
+                    {
+                        lineHeight: "52px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "display-xl": [
+                    "84px",
+                    {
+                        lineHeight: "90px",
+                        letterSpacing: "-0.04em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "headline-lg": [
+                    "48px",
+                    {
+                        lineHeight: "56px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "label-caps": [
+                    "12px",
+                    {
+                        lineHeight: "16px",
+                        letterSpacing: "0.1em",
+                        fontWeight: "500"
+                    }
+                ],
+
+                "body-lg": [
+                    "18px",
+                    {
+                        lineHeight: "28px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ]
+            }
+        }
+    }
+};
+</script>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<style>
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #131313;
+    color: #e2e2e2;
+    overflow-x: hidden;
+}
+
+/* ================================
+   GLASS
+================================ */
+
+.glass-panel {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+            rgba(255,255,255,0.08) 0%,
+            transparent 50%
+        );
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.glass-panel:hover::before {
+    opacity: 1;
+}
+
+.glass-card-hover {
+    transition:
+        transform 0.4s cubic-bezier(0.25,1,0.5,1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.glass-card-hover:hover {
+    border-color: rgba(255,255,255,0.3);
+    box-shadow: 0 0 30px rgba(198,198,198,0.1);
+}
+
+/* ================================
+   AMBIENT GLOW
+================================ */
+
+.ambient-glow {
+    position: absolute;
+    width: 40vw;
+    height: 40vw;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(198,198,198,0.15) 0%,
+            transparent 70%
+        );
+
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ================================
+   PULSE
+================================ */
+
+@keyframes pulse-ring {
+
+    0% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+}
+
+.animate-pulse-ring {
+    animation:
+        pulse-ring 3s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+
+/* ================================
+   INTRO
+================================ */
+
+#intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: #131313;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.intro-ring {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 20px white;
+    transition:
+        all 2s cubic-bezier(0.25,1,0.5,1);
+}
+
+.intro-ring.expand {
+    width: 80vmin;
+    height: 80vmin;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 0 50px rgba(255,255,255,0.1) inset,
+        0 0 50px rgba(255,255,255,0.1);
+}
+
+/* ================================
+   REVEAL
+================================ */
+
+.reveal {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(30px);
+
+    transition:
+        all 1s cubic-bezier(0.25,1,0.5,1);
+}
+
+.reveal.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+.split-text-line {
+    overflow: hidden;
+    display: inline-block;
+}
+
+.split-text-word {
+    display: inline-block;
+    transform: translateY(100%);
+
+    transition:
+        transform 0.8s cubic-bezier(0.25,1,0.5,1);
+}
+
+.reveal.active .split-text-word {
+    transform: translateY(0);
+}
+
+/* ================================
+   NAVIGATION
+================================ */
+
+.nav-link {
+    position: relative;
+    white-space: nowrap;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background: #c6c6c6;
+
+    transition:
+        width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: #c6c6c6;
+}
+
+/* ================================
+   MOBILE MENU
+================================ */
+
+.mobile-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.mobile-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .ambient-glow {
+        width: 80vw;
+        height: 80vw;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body class="bg-background text-on-surface selection:bg-surface-tint selection:text-surface-container-lowest antialiased">
+
+
+<!-- =========================================================
+     INTRO
+========================================================= -->
+
+<div id="intro-overlay">
+
+    <div class="intro-ring flex items-center justify-center relative">
+
+        <div
+            class="absolute inset-0 flex flex-col items-center justify-center opacity-0 transition-opacity duration-1000 delay-1000"
+            id="intro-text"
+        >
+
+            <h1 class="font-display-xl-mobile md:font-display-xl text-on-surface tracking-tighter mb-4 text-center">
+                RAKSHAKX
+            </h1>
+
+            <p class="font-label-caps text-label-caps text-primary tracking-[0.2em]">
+                YOUR SAFETY. CONNECTED.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl rounded-full border border-white/10 bg-surface/10 backdrop-blur-[20px] shadow-[0_0_20px_rgba(198,198,198,0.05)] z-50 transition-all duration-300"
+>
+
+    <div class="flex justify-between items-center px-5 md:px-8 py-3 w-full">
+
+        <!-- BRAND -->
+
+        <a
+            class="font-headline-lg-mobile md:font-display-xl tracking-tighter text-on-surface scale-105 active:scale-95 transition-transform shrink-0"
+            href="index.html"
+        >
+            NS Visions
+        </a>
+
+
+        <!-- DESKTOP NAV -->
+
+        <div class="hidden md:flex items-center gap-7">
+
+            <!-- RakshakX -->
+
+            <a
+                class="nav-link active font-label-caps text-label-caps font-bold transition-all duration-300 hover:text-primary scale-105 active:scale-95"
+                href="rakshakx.html"
+            >
+                RakshakX
+            </a>
+
+
+            <!-- Vision -->
+
+            <a
+                class="nav-link text-on-surface/60 font-medium font-label-caps text-label-caps transition-all duration-300 hover:text-primary scale-105 active:scale-95"
+                href="vision.html"
+            >
+                Vision
+            </a>
+
+
+            <!-- Founder -->
+
+            <a
+                class="nav-link text-on-surface/60 font-medium font-label-caps text-label-caps transition-all duration-300 hover:text-primary scale-105 active:scale-95"
+                href="founder.html"
+            >
+                Founder
+            </a>
+
+
+            <!-- Contact -->
+
+            <a
+                class="nav-link text-on-surface/60 font-medium font-label-caps text-label-caps transition-all duration-300 hover:text-primary scale-105 active:scale-95"
+                href="contact.html"
+            >
+                Contact
+            </a>
+
+        </div>
+
+
+        <!-- BUILD FUTURE -->
+
+        <a
+            href="contact.html"
+            class="hidden md:flex items-center justify-center px-6 py-2 rounded-full bg-white/5 border border-white/10 text-on-surface font-label-caps text-label-caps hover:bg-white/10 hover:border-white/30 transition-all duration-300 scale-105 active:scale-95 magnetic-btn"
+        >
+            Build Future
+        </a>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            id="mobileMenuButton"
+            class="md:hidden text-on-surface p-2"
+            type="button"
+            aria-label="Open menu"
+        >
+
+            <span class="material-symbols-outlined" id="menuIcon">
+                menu
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- MOBILE MENU -->
+
+    <div
+        id="mobileMenu"
+        class="mobile-menu md:hidden absolute top-full left-0 right-0 mt-3 rounded-3xl border border-white/10 bg-[#1b1b1b]/95 backdrop-blur-2xl shadow-2xl p-5"
+    >
+
+        <div class="flex flex-col gap-2">
+
+            <a
+                href="rakshakx.html"
+                class="mobile-nav-link flex items-center justify-between rounded-2xl px-5 py-4 bg-white/5 text-primary"
+            >
+                <span class="font-label-caps text-label-caps">
+                    RakshakX
+                </span>
+
+                <span class="material-symbols-outlined text-sm">
+                    arrow_forward
+                </span>
+            </a>
+
+
+            <a
+                href="vision.html"
+                class="mobile-nav-link flex items-center justify-between rounded-2xl px-5 py-4 hover:bg-white/5 text-on-surface/80 hover:text-white transition"
+            >
+                <span class="font-label-caps text-label-caps">
+                    Vision
+                </span>
+
+                <span class="material-symbols-outlined text-sm">
+                    arrow_forward
+                </span>
+            </a>
+
+
+            <a
+                href="founder.html"
+                class="mobile-nav-link flex items-center justify-between rounded-2xl px-5 py-4 hover:bg-white/5 text-on-surface/80 hover:text-white transition"
+            >
+                <span class="font-label-caps text-label-caps">
+                    Founder
+                </span>
+
+                <span class="material-symbols-outlined text-sm">
+                    arrow_forward
+                </span>
+            </a>
+
+
+            <a
+                href="contact.html"
+                class="mobile-nav-link flex items-center justify-between rounded-2xl px-5 py-4 hover:bg-white/5 text-on-surface/80 hover:text-white transition"
+            >
+                <span class="font-label-caps text-label-caps">
+                    Contact
+                </span>
+
+                <span class="material-symbols-outlined text-sm">
+                    arrow_forward
+                </span>
+            </a>
+
+
+            <a
+                href="contact.html"
+                class="flex items-center justify-center rounded-2xl px-5 py-4 mt-2 bg-white/5 border border-white/10 hover:bg-white/10 transition"
+            >
+                <span class="font-label-caps text-label-caps text-primary">
+                    Build Future
+                </span>
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="relative w-full">
+
+
+<!-- Ambient Glow -->
+
+<div class="ambient-glow top-0 left-1/4 -translate-y-1/2"></div>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section
+    class="relative w-full h-[1228px] flex items-center justify-center overflow-hidden pt-[100px]"
+>
+
+
+    <!-- THREE.JS -->
+
+    <div
+        class="absolute inset-0 w-full h-full z-0 pointer-events-none"
+        id="threejs-container"
+    ></div>
+
+
+    <!-- HERO CONTENT -->
+
+    <div
+        class="relative z-10 container mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center text-center mt-[-10vh]"
+    >
+
+        <div class="reveal">
+
+            <h2
+                class="font-label-caps text-label-caps text-primary tracking-[0.2em] mb-6"
+            >
+                THE CORE OF RAKSHAKX
+            </h2>
+
+        </div>
+
+
+        <div class="reveal">
+
+            <h1
+                class="font-display-xl-mobile md:font-display-xl text-on-surface tracking-tighter max-w-4xl mx-auto mb-8 leading-tight split-text"
+            >
+                ENGINEERED FOR SAFETY.
+            </h1>
+
+        </div>
+
+
+        <div class="reveal">
+
+            <p
+                class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12"
+            >
+               A technology-driven safety ecosystem built to protect, connect, and empower. Scroll to explore RakshakX.
+            </p>
+
+        </div>
+
+
+        <div class="reveal animate-bounce">
+
+            <span class="material-symbols-outlined text-primary text-3xl">
+                keyboard_arrow_down
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Spacer -->
+
+<div class="h-[204px]"></div>
+
+
+<!-- =========================================================
+     FEATURE 1
+========================================================= -->
+
+<section
+    class="relative w-full min-h-screen py-24 flex items-center"
+>
+
+    <div class="container mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+
+
+            <!-- DEVICE -->
+
+            <div
+                class="col-span-1 lg:col-span-6 relative h-[614px] flex justify-center items-center reveal order-2 lg:order-1"
+            >
+
+                <div
+                    class="relative w-64 h-[500px] rounded-[3rem] border border-white/10 bg-surface-container-lowest shadow-2xl overflow-hidden glass-card-hover z-10 flex flex-col items-center justify-center p-8"
+                >
+
+                    <div
+                        class="w-full h-full rounded-2xl border border-white/5 bg-gradient-to-b from-surface/50 to-transparent flex items-center justify-center relative"
+                    >
+
+                        <div class="absolute inset-0 rounded-full border border-error/50 animate-pulse-ring"></div>
+
+                        <div
+                            class="absolute inset-4 rounded-full border border-error/30 animate-pulse-ring"
+                            style="animation-delay:0.5s;"
+                        ></div>
+
+
+                        <button
+                            class="relative w-24 h-24 rounded-full bg-error/20 border border-error shadow-[0_0_30px_rgba(255,180,171,0.2)] flex items-center justify-center group hover:bg-error/30 transition-colors"
+                        >
+
+                            <span
+                                class="material-symbols-outlined text-error text-4xl group-hover:scale-110 transition-transform"
+                            >
+                                emergency
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTENT -->
+
+            <div
+                class="col-span-1 lg:col-span-5 lg:col-start-8 reveal order-1 lg:order-2"
+            >
+
+                <div
+                    class="glass-panel p-8 md:p-12 rounded-3xl glass-card-hover"
+                >
+
+                    <span class="material-symbols-outlined text-primary mb-6 text-3xl">
+                        notifications_active
+                    </span>
+
+                    <h3
+                        class="font-headline-lg-mobile md:font-headline-lg tracking-tighter text-on-surface mb-6"
+                    >
+                        Emergency SOS Protocol
+                    </h3>
+
+                    <p
+                        class="font-body-lg text-on-surface-variant mb-8"
+                    >
+                        RakshakX is an AI-powered personal safety app designed to help you stay connected and get help during emergencies. It provides Emergency SOS, Voice SOS, Live Location Sharing, Emergency Contacts, RakshakBOT AI assistance, emergency calling and messaging, background video recording—all designed to help you respond quickly when every second matters.
+
+                    </p>
+
+
+                    <ul class="space-y-4">
+
+                        <li class="flex items-center gap-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            <span class="font-body-md text-on-surface">
+                                AI-powered SOS activation.
+                            </span>
+                        </li>
+
+                        <li class="flex items-center gap-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            <span class="font-body-md text-on-surface">
+                                Real-time location sharing.
+                            </span>
+                        </li>
+
+                        <li class="flex items-center gap-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            <span class="font-body-md text-on-surface">
+                                Emergency contacts and notifications.
+                            </span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURE 2
+========================================================= -->
+
+<section
+    class="relative w-full min-h-screen py-24 flex items-center"
+>
+
+    <div class="ambient-glow right-0 top-1/2 -translate-y-1/2"></div>
+
+
+    <div class="container mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+
+
+            <!-- CONTENT -->
+
+            <div class="col-span-1 lg:col-span-5 reveal">
+
+                <div class="glass-panel p-8 md:p-12 rounded-3xl glass-card-hover">
+
+                    <span class="material-symbols-outlined text-primary mb-6 text-3xl">
+                        mic
+                    </span>
+
+                    <h3
+                        class="font-headline-lg-mobile md:font-headline-lg tracking-tighter text-on-surface mb-6"
+                    >
+                        Voice-Activated Defense.
+                    </h3>
+
+                    <p
+                        class="font-body-lg text-on-surface-variant mb-8"
+                    >
+                        Hands-free safety. Advanced voice recognition detects
+                        stress patterns and specific wake phrases to activate
+                        defense protocols autonomously.
+                    </p>
+
+
+                    <div class="h-[1px] w-full bg-gradient-to-r from-white/20 to-transparent my-8"></div>
+
+
+                    <div class="flex items-center justify-between">
+
+                        <span class="font-label-caps text-label-caps text-primary tracking-widest">
+                            STATUS
+                        </span>
+
+                        <span
+                            class="font-label-caps text-label-caps text-error bg-error/10 px-3 py-1 rounded-full border border-error/20"
+                        >
+                            LISTENING
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUAL -->
+
+            <div
+                class="col-span-1 lg:col-span-6 lg:col-start-7 relative h-[614px] flex justify-center items-center reveal"
+            >
+
+                <div
+                    class="w-full h-full rounded-3xl border border-white/10 glass-panel flex flex-col items-center justify-center p-8 overflow-hidden group"
+                >
+
+                    <div class="flex items-end gap-1 h-32 mb-12">
+
+                        <div class="w-2 bg-primary/30 rounded-t-full h-8 group-hover:h-24 transition-all duration-300"></div>
+
+                        <div class="w-2 bg-primary/50 rounded-t-full h-16 group-hover:h-32 transition-all duration-300"></div>
+
+                        <div class="w-2 bg-primary/80 rounded-t-full h-24 group-hover:h-12 transition-all duration-300"></div>
+
+                        <div class="w-2 bg-primary rounded-t-full h-12 group-hover:h-full transition-all duration-300"></div>
+
+                        <div class="w-2 bg-primary/80 rounded-t-full h-20 group-hover:h-16 transition-all duration-300"></div>
+
+                        <div class="w-2 bg-primary/50 rounded-t-full h-12 group-hover:h-28 transition-all duration-300"></div>
+
+                        <div class="w-2 bg-primary/30 rounded-t-full h-6 group-hover:h-10 transition-all duration-300"></div>
+
+                    </div>
+
+
+                    <div
+                        class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0 text-center"
+                    >
+
+                        <span class="font-headline-lg-mobile text-error tracking-tighter">
+                            SOS ACTIVATED
+                        </span>
+
+                        <p class="font-label-caps text-label-caps text-on-surface-variant mt-2">
+                            Voice command recognized. Emergency protocols initiated.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURE 3
+========================================================= -->
+
+<section
+    class="relative w-full min-h-screen py-24 flex items-center overflow-hidden"
+>
+
+    <div class="container mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
+
+        <div class="flex flex-col items-center mb-16 reveal">
+
+            <h2
+                class="font-headline-lg-mobile md:font-headline-lg tracking-tighter text-on-surface text-center"
+            >
+                Precision Tracking
+            </h2>
+
+        </div>
+
+
+        <div
+            class="relative w-full h-[614px] md:h-[716px] rounded-[2rem] border border-white/10 glass-panel overflow-hidden reveal mx-auto max-w-5xl"
+        >
+
+            <!-- MAP -->
+
+            <div
+                class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-screen grayscale"
+                style="
+                    background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLzONHQPI35dVPeZLO4mCRxDLM7xk-ng2MmCn70wuIWlY863n-2tfEytzV9OF8dR4JmZeirSayRO2O_-A9t6NC2mIqYoVIEt46eRBzp8dpyNT2Z5MB3-S4Lw-5SHZrVNjCnE1PTbHJTUQcdgVuZ9kLOISDBYRDEwmDxh8zvH-lpPq6_z5_pVJMMCzzWWrus0lUGBo-CLIVvDzGWqXKpxbnZcNisZ7kbMQ__AwXnsmoTspBKfU6h9_UaA');
+                "
+            ></div>
+
+
+            <!-- GRID -->
+
+            <div
+                class="absolute inset-0 opacity-50"
+                style="
+                    background-image:
+                    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+                    background-size:40px 40px;
+                "
+            ></div>
+
+
+            <!-- UI -->
+
+            <div
+                class="absolute bottom-8 left-8 right-8 flex flex-col md:flex-row justify-between items-end gap-6 pointer-events-none"
+            >
+
+                <div class="glass-panel p-6 rounded-2xl w-full md:w-auto">
+
+                    <div class="flex items-center gap-4 mb-2">
+
+                        <span class="relative flex h-3 w-3">
+
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"
+                            ></span>
+
+                            <span
+                                class="relative inline-flex rounded-full h-3 w-3 bg-primary"
+                            ></span>
+
+                        </span>
+
+                        <span class="font-label-caps text-label-caps text-primary">
+                            LIVE TRACKING ACTIVE
+                        </span>
+
+                    </div>
+
+                    <p class="font-body-md text-on-surface-variant">
+                        Coordinates: 40.7128° N, 74.0060° W
+                    </p>
+
+                </div>
+
+
+                <div class="glass-panel p-4 rounded-xl flex gap-4 w-full md:w-auto">
+
+                    <div class="flex flex-col items-center">
+
+                        <span class="material-symbols-outlined text-on-surface">
+                            route
+                        </span>
+
+                        <span class="font-label-caps text-label-caps text-on-surface-variant text-[10px] mt-1">
+                            SECURE
+                        </span>
+
+                    </div>
+
+
+                    <div class="w-[1px] h-full bg-white/10"></div>
+
+
+                    <div class="flex flex-col items-center">
+
+                        <span class="material-symbols-outlined text-on-surface">
+                            speed
+                        </span>
+
+                        <span class="font-label-caps text-label-caps text-on-surface-variant text-[10px] mt-1">
+                            REAL-TIME
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer
+    class="w-full border-t border-white/5 bg-gradient-to-t from-black to-surface-container-lowest mt-32 relative z-10"
+>
+
+    <div
+        class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter"
+    >
+
+        <div class="flex flex-col items-center md:items-start gap-2">
+
+            <a
+                href="index.html"
+                class="font-headline-lg text-on-surface tracking-tighter hover:text-primary transition"
+            >
+                NS Visions
+            </a>
+
+            <p class="font-body-md text-body-md text-secondary-fixed-dim">
+                © 2026 NS Visions. All Rights Reserved.
+            </p>
+
+        </div>
+
+
+        <div class="flex flex-wrap justify-center gap-6 mt-6 md:mt-0">
+
+            <a
+                href="privacy.html"
+                class="font-body-md text-body-md text-on-surface-variant opacity-80 hover:opacity-100 hover:text-white transition-colors"
+            >
+                Privacy
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     THREE.JS
+========================================================= -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+
+    /* =====================================================
+       INTRO
+    ===================================================== */
+
+    const introOverlay =
+        document.getElementById("intro-overlay");
+
+    const introRing =
+        document.querySelector(".intro-ring");
+
+    const introText =
+        document.getElementById("intro-text");
+
+
+    setTimeout(() => {
+
+        introRing.classList.add("expand");
+        introText.classList.remove("opacity-0");
+
+    }, 500);
+
+
+    setTimeout(() => {
+
+        introOverlay.style.opacity = "0";
+
+        setTimeout(() => {
+
+            introOverlay.style.display = "none";
+
+            checkReveal();
+
+        }, 1500);
+
+    }, 3500);
+
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+
+    const mobileMenuButton =
+        document.getElementById("mobileMenuButton");
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const menuIcon =
+        document.getElementById("menuIcon");
+
+
+    mobileMenuButton.addEventListener("click", () => {
+
+        mobileMenu.classList.toggle("open");
+
+        if (mobileMenu.classList.contains("open")) {
+
+            menuIcon.textContent = "close";
+
+        } else {
+
+            menuIcon.textContent = "menu";
+
+        }
+
+    });
+
+
+    document
+        .querySelectorAll(".mobile-nav-link, #mobileMenu a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                mobileMenu.classList.remove("open");
+                menuIcon.textContent = "menu";
+
+            });
+
+        });
+
+
+
+    /* =====================================================
+       SPLIT TEXT
+    ===================================================== */
+
+    const splitTexts =
+        document.querySelectorAll(".split-text");
+
+
+    splitTexts.forEach(el => {
+
+        const text = el.innerText.trim();
+
+        el.innerHTML = "";
+
+        const words = text.split(" ");
+
+
+        words.forEach(word => {
+
+            const line =
+                document.createElement("span");
+
+            line.className =
+                "split-text-line mr-2";
+
+
+            const inner =
+                document.createElement("span");
+
+            inner.className =
+                "split-text-word";
+
+            inner.innerText = word;
+
+
+            line.appendChild(inner);
+
+            el.appendChild(line);
+
+        });
+
+    });
+
+
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+
+    const reveals =
+        document.querySelectorAll(".reveal");
+
+
+    function checkReveal() {
+
+        const windowHeight =
+            window.innerHeight;
+
+        const elementVisible = 150;
+
+
+        reveals.forEach(reveal => {
+
+            const elementTop =
+                reveal.getBoundingClientRect().top;
+
+
+            if (
+                elementTop <
+                windowHeight - elementVisible
+            ) {
+
+                reveal.classList.add("active");
+
+
+                const words =
+                    reveal.querySelectorAll(
+                        ".split-text-word"
+                    );
+
+
+                words.forEach((word, index) => {
+
+                    word.style.transitionDelay =
+                        `${index * 0.1}s`;
+
+                });
+
+            }
+
+        });
+
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        checkReveal,
+        { passive: true }
+    );
+
+
+    checkReveal();
+
+
+
+    /* =====================================================
+       GLASS RADIAL GLOW
+    ===================================================== */
+
+    const glassPanels =
+        document.querySelectorAll(
+            ".glass-panel, .glass-card-hover"
+        );
+
+
+    glassPanels.forEach(panel => {
+
+        panel.addEventListener("mousemove", e => {
+
+            const rect =
+                panel.getBoundingClientRect();
+
+
+            const x =
+                ((e.clientX - rect.left) /
+                rect.width) * 100;
+
+
+            const y =
+                ((e.clientY - rect.top) /
+                rect.height) * 100;
+
+
+            panel.style.setProperty(
+                "--mouse-x",
+                `${x}%`
+            );
+
+
+            panel.style.setProperty(
+                "--mouse-y",
+                `${y}%`
+            );
+
+        });
+
+    });
+
+
+
+    /* =====================================================
+       3D TILT
+    ===================================================== */
+
+    const tiltCards =
+        document.querySelectorAll(
+            ".glass-card-hover"
+        );
+
+
+    tiltCards.forEach(card => {
+
+        card.addEventListener("mousemove", e => {
+
+            const rect =
+                card.getBoundingClientRect();
+
+
+            const x =
+                e.clientX - rect.left;
+
+            const y =
+                e.clientY - rect.top;
+
+
+            const centerX =
+                rect.width / 2;
+
+            const centerY =
+                rect.height / 2;
+
+
+            const rotateX =
+                ((y - centerY) / centerY) * -10;
+
+            const rotateY =
+                ((x - centerX) / centerX) * 10;
+
+
+            card.style.transform =
+                `
+                perspective(1000px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+                scale3d(1.02,1.02,1.02)
+                `;
+
+        });
+
+
+        card.addEventListener("mouseleave", () => {
+
+            card.style.transform =
+                `
+                perspective(1000px)
+                rotateX(0deg)
+                rotateY(0deg)
+                scale3d(1,1,1)
+                `;
+
+        });
+
+    });
+
+
+
+    /* =====================================================
+       MAGNETIC BUTTON
+    ===================================================== */
+
+    const magneticBtns =
+        document.querySelectorAll(".magnetic-btn");
+
+
+    magneticBtns.forEach(btn => {
+
+        btn.addEventListener("mousemove", e => {
+
+            const rect =
+                btn.getBoundingClientRect();
+
+
+            const x =
+                e.clientX -
+                rect.left -
+                rect.width / 2;
+
+
+            const y =
+                e.clientY -
+                rect.top -
+                rect.height / 2;
+
+
+            btn.style.transform =
+                `
+                translate(${x * 0.2}px, ${y * 0.2}px)
+                scale(1.05)
+                `;
+
+        });
+
+
+        btn.addEventListener("mouseleave", () => {
+
+            btn.style.transform =
+                "translate(0px,0px) scale(1)";
+
+        });
+
+    });
+
+
+
+    /* =====================================================
+       THREE.JS RAKSHAKX SCENE
+    ===================================================== */
+
+    const container =
+        document.getElementById(
+            "threejs-container"
+        );
+
+
+    if (
+        container &&
+        typeof THREE !== "undefined"
+    ) {
+
+        const width =
+            container.clientWidth ||
+            window.innerWidth;
+
+
+        const height =
+            container.clientHeight ||
+            window.innerHeight;
+
+
+        const scene =
+            new THREE.Scene();
+
+
+        const camera =
+            new THREE.PerspectiveCamera(
+                75,
+                width / height,
+                0.1,
+                1000
+            );
+
+
+        const renderer =
+            new THREE.WebGLRenderer({
+                antialias: true,
+                alpha: true
+            });
+
+
+        renderer.setSize(
+            width,
+            height
+        );
+
+
+        renderer.setPixelRatio(
+            Math.min(
+                window.devicePixelRatio || 1,
+                2
+            )
+        );
+
+
+        container.appendChild(
+            renderer.domElement
+        );
+
+
+        /* LIGHTING */
+
+        const ambientLight =
+            new THREE.AmbientLight(
+                0xffffff,
+                0.4
+            );
+
+        scene.add(ambientLight);
+
+
+        const spotLight =
+            new THREE.SpotLight(
+                0x4488ff,
+                2,
+                100,
+                Math.PI * 0.1,
+                0.25,
+                1
+            );
+
+
+        spotLight.position.set(
+            5,
+            5,
+            5
+        );
+
+
+        scene.add(spotLight);
+
+
+
+        /* PHONE */
+
+        const phoneGroup =
+            new THREE.Group();
+
+
+        scene.add(phoneGroup);
+
+
+        const bodyGeometry =
+            new THREE.BoxGeometry(
+                2.5,
+                5,
+                0.2
+            );
+
+
+        const bodyMaterial =
+            new THREE.MeshPhysicalMaterial({
+                color: 0x0a0a0a,
+                metalness: 0.9,
+                roughness: 0.1,
+                transmission: 0.2,
+                thickness: 0.5
+            });
+
+
+        const phoneBody =
+            new THREE.Mesh(
+                bodyGeometry,
+                bodyMaterial
+            );
+
+
+        phoneGroup.add(
+            phoneBody
+        );
+
+
+
+        /* SCREEN */
+
+        const screenGeometry =
+            new THREE.PlaneGeometry(
+                2.3,
+                4.8
+            );
+
+
+        const screenMaterial =
+            new THREE.MeshBasicMaterial({
+                color: 0x000000
+            });
+
+
+        const phoneScreen =
+            new THREE.Mesh(
+                screenGeometry,
+                screenMaterial
+            );
+
+
+        phoneScreen.position.z =
+            0.11;
+
+
+        phoneGroup.add(
+            phoneScreen
+        );
+
+
+
+        /* RING */
+
+        const ringGeometry =
+            new THREE.TorusGeometry(
+                3.5,
+                0.05,
+                16,
+                100
+            );
+
+
+        const ringMaterial =
+            new THREE.MeshPhysicalMaterial({
+                color: 0x4488ff,
+                transmission: 1,
+                opacity: 0.5,
+                transparent: true,
+                roughness: 0
+            });
+
+
+        const glassRing =
+            new THREE.Mesh(
+                ringGeometry,
+                ringMaterial
+            );
+
+
+        scene.add(
+            glassRing
+        );
+
+
+
+        /* FLOATING CARDS */
+
+        const cards = [];
+
+
+        const cardGeometry =
+            new THREE.PlaneGeometry(
+                0.8,
+                0.5
+            );
+
+
+        const cardLabels = [
+            "SOS",
+            "LIVE",
+            "VOICE",
+            "CONTACTS",
+            "BOT"
+        ];
+
+
+        cardLabels.forEach((label, i) => {
+
+            const cardMaterial =
+                new THREE.MeshPhysicalMaterial({
+                    color: 0xffffff,
+                    transmission: 0.9,
+                    opacity: 0.2,
+                    transparent: true,
+                    roughness: 0.1
+                });
+
+
+            const card =
+                new THREE.Mesh(
+                    cardGeometry,
+                    cardMaterial
+                );
+
+
+            const angle =
+                (i / cardLabels.length) *
+                Math.PI * 2;
+
+
+            card.position.set(
+                Math.cos(angle) * 4,
+                Math.sin(angle) * 4,
+                0
+            );
+
+
+            cards.push(card);
+
+            scene.add(card);
+
+        });
+
+
+
+        /* PARTICLES */
+
+        const particlesCount = 300;
+
+
+        const positions =
+            new Float32Array(
+                particlesCount * 3
+            );
+
+
+        for (
+            let i = 0;
+            i < particlesCount * 3;
+            i++
+        ) {
+
+            positions[i] =
+                (Math.random() - 0.5) * 20;
+
+        }
+
+
+        const particlesGeometry =
+            new THREE.BufferGeometry();
+
+
+        particlesGeometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(
+                positions,
+                3
+            )
+        );
+
+
+        const particlesMaterial =
+            new THREE.PointsMaterial({
+                color: 0x4488ff,
+                size: 0.02,
+                transparent: true,
+                opacity: 0.4
+            });
+
+
+        const particles =
+            new THREE.Points(
+                particlesGeometry,
+                particlesMaterial
+            );
+
+
+        scene.add(
+            particles
+        );
+
+
+        camera.position.z = 8;
+
+
+        let scrollPercent = 0;
+
+
+        window.addEventListener(
+            "scroll",
+            () => {
+
+                const documentHeight =
+                    document.documentElement.scrollHeight -
+                    window.innerHeight;
+
+
+                scrollPercent =
+                    documentHeight > 0
+                    ? window.scrollY / documentHeight
+                    : 0;
+
+            },
+            { passive: true }
+        );
+
+
+        window.addEventListener(
+            "resize",
+            () => {
+
+                const w =
+                    container.clientWidth ||
+                    window.innerWidth;
+
+
+                const h =
+                    container.clientHeight ||
+                    window.innerHeight;
+
+
+                renderer.setSize(
+                    w,
+                    h
+                );
+
+
+                camera.aspect =
+                    w / h;
+
+
+                camera.updateProjectionMatrix();
+
+            }
+        );
+
+
+        function animate() {
+
+            requestAnimationFrame(
+                animate
+            );
+
+
+            const time =
+                Date.now() * 0.001;
+
+
+            const rotY =
+                scrollPercent *
+                Math.PI *
+                2;
+
+
+            phoneGroup.rotation.y =
+                THREE.MathUtils.lerp(
+                    phoneGroup.rotation.y,
+                    rotY,
+                    0.05
+                );
+
+
+            phoneGroup.position.x =
+                Math.sin(
+                    scrollPercent *
+                    Math.PI
+                ) * 2;
+
+
+            glassRing.rotation.z +=
+                0.005;
+
+
+            const ringScale =
+                1 +
+                Math.sin(time) * 0.05 +
+                scrollPercent;
+
+
+            glassRing.scale.set(
+                ringScale,
+                ringScale,
+                ringScale
+            );
+
+
+            cards.forEach((card, i) => {
+
+                const angle =
+                    (i / cards.length) *
+                    Math.PI * 2 +
+                    time * 0.2 +
+                    scrollPercent * 4;
+
+
+                card.position.x =
+                    Math.cos(angle) * 4;
+
+
+                card.position.y =
+                    Math.sin(angle) * 4;
+
+
+                card.position.z =
+                    Math.sin(
+                        time + i
+                    ) * 0.5;
+
+
+                card.lookAt(
+                    camera.position
+                );
+
+            });
+
+
+            particles.rotation.y +=
+                0.0005;
+
+
+            renderer.render(
+                scene,
+                camera
+            );
+
+        }
+
+
+        animate();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

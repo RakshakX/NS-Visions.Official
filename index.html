@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+
+<meta charset="utf-8"/>
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<title>NS Visions — Technology, AI & Digital Innovation</title>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+
+<link
+    crossorigin=""
+    href="https://fonts.gstatic.com"
+    rel="preconnect"
+/>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@600;700&display=swap"
+    rel="stylesheet"
+/>
+
+<script id="tailwind-config">
+
+tailwind.config = {
+
+    darkMode: "class",
+
+    theme: {
+
+        extend: {
+
+            colors: {
+
+                "secondary-fixed-dim": "#c9c6c5",
+                "error": "#ffb4ab",
+                "on-background": "#e2e2e2",
+                "error-container": "#93000a",
+                "surface-dim": "#131313",
+                "on-primary-fixed-variant": "#474747",
+                "surface-container-highest": "#353535",
+                "surface-tint": "#c6c6c6",
+                "on-secondary-fixed": "#1c1b1b",
+                "surface": "#131313",
+                "on-error": "#690005",
+                "on-tertiary-fixed-variant": "#474646",
+                "on-secondary-fixed-variant": "#474646",
+                "background": "#131313",
+                "on-surface-variant": "#cfc4c5",
+                "on-primary-container": "#757575",
+                "on-primary-fixed": "#1b1b1b",
+                "secondary": "#c9c6c5",
+                "primary-fixed-dim": "#c6c6c6",
+                "tertiary-fixed": "#e5e2e1",
+                "secondary-fixed": "#e5e2e1",
+                "tertiary-fixed-dim": "#c8c6c5",
+                "primary-fixed": "#e2e2e2",
+                "on-surface": "#e2e2e2",
+                "surface-container-high": "#2a2a2a",
+                "on-tertiary-fixed": "#1c1b1b",
+                "on-secondary-container": "#bab8b7",
+                "surface-container": "#1f1f1f",
+                "surface-variant": "#353535",
+                "inverse-on-surface": "#303030",
+                "tertiary-container": "#000000",
+                "tertiary": "#c8c6c5",
+                "inverse-primary": "#5e5e5e",
+                "on-error-container": "#ffdad6",
+                "primary": "#c6c6c6",
+                "on-tertiary-container": "#767575",
+                "outline": "#988e90",
+                "on-secondary": "#313030",
+                "surface-bright": "#393939",
+                "on-tertiary": "#313030",
+                "surface-container-lowest": "#0e0e0e",
+                "on-primary": "#303030",
+                "surface-container-low": "#1b1b1b",
+                "inverse-surface": "#e2e2e2",
+                "outline-variant": "#4c4546",
+                "secondary-container": "#4a4949",
+                "primary-container": "#000000"
+            },
+
+            borderRadius: {
+
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+
+            },
+
+            spacing: {
+
+                "unit": "8px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "container-max": "1440px"
+
+            },
+
+            fontFamily: {
+
+                "body-lg": ["Inter"],
+                "label-caps": ["JetBrains Mono"],
+                "display-xl": ["Sora"],
+                "body-md": ["Inter"],
+                "display-xl-mobile": ["Sora"],
+                "headline-lg-mobile": ["Sora"],
+                "headline-lg": ["Sora"]
+
+            },
+
+            fontSize: {
+
+                "body-lg": [
+                    "18px",
+                    {
+                        lineHeight: "28px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "label-caps": [
+                    "12px",
+                    {
+                        lineHeight: "16px",
+                        letterSpacing: "0.1em",
+                        fontWeight: "500"
+                    }
+                ],
+
+                "display-xl": [
+                    "84px",
+                    {
+                        lineHeight: "90px",
+                        letterSpacing: "-0.04em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "body-md": [
+                    "16px",
+                    {
+                        lineHeight: "24px",
+                        letterSpacing: "0em",
+                        fontWeight: "400"
+                    }
+                ],
+
+                "display-xl-mobile": [
+                    "48px",
+                    {
+                        lineHeight: "52px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "700"
+                    }
+                ],
+
+                "headline-lg-mobile": [
+                    "32px",
+                    {
+                        lineHeight: "38px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ],
+
+                "headline-lg": [
+                    "48px",
+                    {
+                        lineHeight: "56px",
+                        letterSpacing: "-0.02em",
+                        fontWeight: "600"
+                    }
+                ]
+
+            }
+
+        }
+
+    }
+
+}
+
+</script>
+
+
+<style>
+
+body {
+
+    background-color: #131313;
+    color: #e2e2e2;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    cursor: none;
+
+}
+
+
+/* Page Load Animation */
+
+.page-loader {
+
+    opacity: 0;
+
+    animation:
+        fadeInPage
+        1.2s
+        cubic-bezier(0.23, 1, 0.32, 1)
+        forwards;
+
+}
+
+
+@keyframes fadeInPage {
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* Custom Cursor */
+
+.custom-cursor {
+
+    width: 8px;
+    height: 8px;
+
+    background-color: #c6c6c6;
+
+    border-radius: 50%;
+
+    position: fixed;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transform:
+        translate(-50%, -50%);
+
+    transition:
+
+        width
+        0.3s
+        cubic-bezier(0.23, 1, 0.32, 1),
+
+        height
+        0.3s
+        cubic-bezier(0.23, 1, 0.32, 1),
+
+        background-color
+        0.3s
+        ease;
+
+}
+
+
+.custom-cursor.hover {
+
+    width: 40px;
+    height: 40px;
+
+    background-color:
+        rgba(198, 198, 198, 0.2);
+
+    border:
+        1px solid
+        rgba(198, 198, 198, 0.5);
+
+}
+
+
+/* Global Transitions */
+
+* {
+
+    transition-timing-function:
+        cubic-bezier(0.23, 1, 0.32, 1);
+
+}
+
+
+/* Glass */
+
+.glass-panel {
+
+    background:
+        rgba(255, 255, 255, 0.03);
+
+    backdrop-filter:
+        blur(20px);
+
+    -webkit-backdrop-filter:
+        blur(20px);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.1);
+
+    transform-style:
+        preserve-3d;
+
+    transition:
+        all
+        0.5s
+        cubic-bezier(0.23, 1, 0.32, 1);
+
+}
+
+
+.glass-panel:hover {
+
+    border-color:
+        rgba(255, 255, 255, 0.3);
+
+    box-shadow:
+        0 0 30px
+        rgba(198, 198, 198, 0.08);
+
+}
+
+
+.text-glow {
+
+    text-shadow:
+        0 0 20px
+        rgba(198, 198, 198, 0.3);
+
+}
+
+
+.gradient-text {
+
+    background:
+        linear-gradient(
+            180deg,
+            #FFFFFF 0%,
+            rgba(255, 255, 255, 0.5) 100%
+        );
+
+    -webkit-background-clip:
+        text;
+
+    -webkit-text-fill-color:
+        transparent;
+
+}
+
+
+/* Scroll Reveal */
+
+.reveal-on-scroll {
+
+    opacity: 0;
+
+    transform:
+        translateY(40px)
+        scale(0.98);
+
+    transition:
+
+        opacity
+        1s
+        cubic-bezier(0.23, 1, 0.32, 1),
+
+        transform
+        1s
+        cubic-bezier(0.23, 1, 0.32, 1);
+
+    will-change:
+        opacity,
+        transform;
+
+}
+
+
+.reveal-on-scroll.is-visible {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+/* Hero Animation */
+
+.hero-title-anim {
+
+    animation:
+        blurIn
+        1.5s
+        cubic-bezier(0.23, 1, 0.32, 1)
+        forwards;
+
+}
+
+
+@keyframes blurIn {
+
+    0% {
+
+        opacity: 0;
+
+        filter:
+            blur(10px);
+
+        letter-spacing:
+            0.1em;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        filter:
+            blur(0);
+
+        letter-spacing:
+            -0.04em;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    @keyframes blurIn {
+
+        0% {
+
+            opacity: 0;
+
+            filter:
+                blur(10px);
+
+            letter-spacing:
+                0.1em;
+
+            transform:
+                translateY(20px);
+
+        }
+
+        100% {
+
+            opacity: 1;
+
+            filter:
+                blur(0);
+
+            letter-spacing:
+                -0.02em;
+
+            transform:
+                translateY(0);
+
+        }
+
+    }
+
+}
+
+
+.hero-bg-overlay {
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 0%,
+            #131313 100%
+        );
+
+}
+
+
+/* Buttons */
+
+.btn-primary {
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    border:
+        1px solid
+        rgba(198, 198, 198, 0.5);
+
+    transition:
+        all
+        0.4s
+        cubic-bezier(0.23, 1, 0.32, 1);
+
+}
+
+
+.btn-primary:hover {
+
+    background:
+        rgba(198, 198, 198, 0.1);
+
+    border-color:
+        rgba(198, 198, 198, 0.8);
+
+    box-shadow:
+        0 0 20px
+        rgba(198, 198, 198, 0.15);
+
+}
+
+
+/* Floating Tags */
+
+@keyframes float {
+
+    0% {
+
+        transform:
+            translateY(0px);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(0px);
+
+    }
+
+}
+
+
+.float-animation {
+
+    animation:
+        float
+        6s
+        ease-in-out
+        infinite;
+
+}
+
+
+/* Magnetic */
+
+.magnetic {
+
+    display:
+        inline-block;
+
+    transition:
+        transform
+        0.3s
+        cubic-bezier(0.23, 1, 0.32, 1);
+
+}
+
+
+/* Founder Image */
+
+.founder-image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center center;
+
+    display: block;
+
+    opacity: 0.85;
+
+    filter:
+        saturate(0.9);
+
+    transition:
+        transform
+        0.8s
+        cubic-bezier(0.23, 1, 0.32, 1);
+
+}
+
+
+.founder-image-container:hover
+.founder-image {
+
+    transform:
+        scale(1.03);
+
+}
+
+
+@media (max-width: 768px) {
+
+    .founder-image {
+
+        object-position:
+            center center;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body
+    class="antialiased font-body-lg selection:bg-primary selection:text-background min-h-screen flex flex-col relative"
+>
+
+
+<!-- Custom Cursor -->
+
+<div
+    class="custom-cursor"
+    id="customCursor"
+></div>
+
+
+<div class="page-loader">
+
+
+<!-- Persistent Global Shader Background -->
+
+<div
+    class="fixed inset-0 z-[-1] pointer-events-none opacity-40 mix-blend-screen parallax-bg"
+    data-speed="-0.05"
+>
+
+<div
+    class="absolute inset-0 bg-surface/60 backdrop-blur-[2px]"
+></div>
+
+</div>
+
+
+<!-- =========================
+     TOP NAVIGATION
+========================= -->
+
+<nav
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-4xl rounded-full border border-white/10 bg-surface/10 backdrop-blur-xl z-50 backdrop-blur-[20px] border border-white/15 shadow-[0_0_20px_rgba(198,198,198,0.05)]"
+>
+
+<div
+    class="flex justify-between items-center px-8 py-3 z-50"
+>
+
+
+<!-- LOGO -->
+
+<a
+    href="index.html"
+    class="font-display-xl text-headline-lg-mobile tracking-tighter text-on-surface hover:text-primary transition-colors cursor-pointer magnetic interactive"
+>
+    NS Visions
+</a>
+
+
+<!-- DESKTOP NAV -->
+
+<div
+    class="hidden md:flex items-center gap-8"
+>
+
+
+<a
+    href="vision.html"
+    class="font-label-caps text-label-caps text-on-surface/60 font-medium hover:text-primary hover:border-white/30 transition-all duration-300 interactive"
+>
+    Vision
+</a>
+
+
+<a
+    href="founder.html"
+    class="font-label-caps text-label-caps text-on-surface/60 font-medium hover:text-primary hover:border-white/30 transition-all duration-300 interactive"
+>
+    Founder
+</a>
+
+
+<a
+    href="rakshak.html"
+    class="font-label-caps text-label-caps text-primary font-bold border-b border-primary/50 pb-1 scale-105 active:scale-95 transition-transform interactive"
+>
+    RakshakX
+</a>
+
+
+<a
+    href="contact.html"
+    class="font-label-caps text-label-caps text-on-surface/60 font-medium hover:text-primary hover:border-white/30 transition-all duration-300 interactive"
+>
+    Contact
+</a>
+
+</div>
+
+
+<a
+    href="contact.html"
+    class="font-label-caps text-label-caps text-primary btn-primary px-6 py-2 rounded-full hidden md:block magnetic interactive"
+>
+    Build Future
+</a>
+
+
+<button
+    class="md:hidden text-on-surface interactive"
+    type="button"
+    aria-label="Open menu"
+>
+
+<span class="material-symbols-outlined">
+    menu
+</span>
+
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main
+    class="flex-grow flex flex-col items-center w-full"
+>
+
+
+<!-- HERO -->
+
+<section
+    class="relative w-full h-screen min-h-[800px] flex flex-col justify-center items-center overflow-hidden pt-32"
+>
+
+
+<div
+    class="absolute inset-0 z-0 flex items-center justify-center opacity-70 parallax-bg"
+    data-speed="0.1"
+>
+</div>
+
+
+<div
+    class="absolute inset-0 hero-bg-overlay z-10 pointer-events-none"
+></div>
+
+
+<div
+    class="relative z-20 text-center flex flex-col items-center px-4 max-w-container-max mx-auto w-full"
+>
+
+
+<div
+    class="flex flex-wrap justify-center gap-4 mb-12 opacity-80"
+>
+
+<span
+    class="glass-panel px-4 py-1.5 rounded-full font-label-caps text-label-caps text-on-surface float-animation interactive"
+    style="animation-delay: 0s;"
+>
+    TECHNOLOGY
+</span>
+
+
+<span
+    class="glass-panel px-4 py-1.5 rounded-full font-label-caps text-label-caps text-on-surface float-animation interactive"
+    style="animation-delay: 1s;"
+>
+    SOFTWARE
+</span>
+
+
+<span
+    class="glass-panel px-4 py-1.5 rounded-full font-label-caps text-label-caps text-on-surface float-animation interactive"
+    style="animation-delay: 2s;"
+>
+    AI
+</span>
+
+
+<span
+    class="glass-panel px-4 py-1.5 rounded-full font-label-caps text-label-caps text-on-surface float-animation interactive"
+    style="animation-delay: 0.5s;"
+>
+    INNOVATION
+</span>
+
+
+<span
+    class="glass-panel px-4 py-1.5 rounded-full font-label-caps text-label-caps text-on-surface float-animation interactive"
+    style="animation-delay: 1.5s;"
+>
+    SAFETY
+</span>
+
+</div>
+
+
+<h1
+    class="font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl gradient-text mb-6 uppercase max-w-4xl tracking-tighter hero-title-anim"
+>
+
+    WE BUILD
+    <br/>
+    WHAT'S NEXT.
+
+</h1>
+
+
+<p
+    class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12 text-center reveal-on-scroll"
+    style="transition-delay: 200ms;"
+>
+
+    Pioneering the intersection of artificial intelligence and human safety.
+    Establishing the new standard for technical achievement.
+
+</p>
+
+
+<div
+    class="flex gap-6 reveal-on-scroll"
+    style="transition-delay: 400ms;"
+>
+
+<a
+    href="rakshak.html"
+    class="btn-primary px-8 py-4 rounded-full font-label-caps text-label-caps flex items-center gap-2 magnetic interactive"
+>
+
+<span>
+    EXPLORE RAKSHAKX
+</span>
+
+<span
+    class="material-symbols-outlined text-[16px]"
+>
+    arrow_forward
+</span>
+
+</a>
+
+</div>
+
+</div>
+
+
+<div
+    class="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-50 animate-pulse"
+>
+
+<span
+    class="font-label-caps text-[10px] tracking-widest text-on-surface"
+>
+    SCROLL
+</span>
+
+<span
+    class="material-symbols-outlined text-[16px]"
+>
+    south
+</span>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     VISION SECTION
+========================= -->
+
+<section
+    class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-32 flex flex-col gap-16 relative"
+    id="vision"
+>
+
+
+<div
+    class="text-center reveal-on-scroll"
+>
+
+<h2
+    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg gradient-text tracking-tighter mb-4"
+>
+    VISION BEYOND ORDINARY
+</h2>
+
+
+<div
+    class="w-24 h-1 bg-primary/30 mx-auto rounded-full"
+></div>
+
+</div>
+
+
+<div
+    class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-gutter"
+>
+
+
+<!-- SOFTWARE -->
+
+<div
+    class="glass-panel rounded-2xl p-8 flex flex-col gap-6 reveal-on-scroll group interactive tilt-card"
+    style="transition-delay: 100ms;"
+>
+
+<div
+    class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center border border-white/10 group-hover:border-primary/50 transition-colors"
+    style="transform: translateZ(20px);"
+>
+
+<span
+    class="material-symbols-outlined text-primary"
+>
+    terminal
+</span>
+
+</div>
+
+
+<div
+    style="transform: translateZ(30px);"
+>
+
+<h3
+    class="font-label-caps text-label-caps text-on-surface mb-2"
+>
+    SOFTWARE
+</h3>
+
+
+<p
+    class="font-body-md text-body-md text-on-surface-variant"
+>
+    Architecting robust, scalable systems designed to perform flawlessly under pressure.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- INNOVATION -->
+
+<div
+    class="glass-panel rounded-2xl p-8 flex flex-col gap-6 reveal-on-scroll group interactive tilt-card"
+    style="transition-delay: 200ms; transform: translateY(-20px);"
+>
+
+<div
+    class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center border border-white/10 group-hover:border-primary/50 transition-colors"
+    style="transform: translateZ(20px);"
+>
+
+<span
+    class="material-symbols-outlined text-primary"
+>
+    lightbulb
+</span>
+
+</div>
+
+
+<div
+    style="transform: translateZ(30px);"
+>
+
+<h3
+    class="font-label-caps text-label-caps text-on-surface mb-2"
+>
+    INNOVATION
+</h3>
+
+
+<p
+    class="font-body-md text-body-md text-on-surface-variant"
+>
+    Pushing boundaries with cutting-edge AI and seamless hardware-software integration.
+</p>
+
+</div>
+
+</div>
+
+
+<!-- PURPOSE -->
+
+<div
+    class="glass-panel rounded-2xl p-8 flex flex-col gap-6 reveal-on-scroll group interactive tilt-card"
+    style="transition-delay: 300ms;"
+>
+
+<div
+    class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center border border-white/10 group-hover:border-primary/50 transition-colors"
+    style="transform: translateZ(20px);"
+>
+
+<span
+    class="material-symbols-outlined text-primary"
+>
+    shield_person
+</span>
+
+</div>
+
+
+<div
+    style="transform: translateZ(30px);"
+>
+
+<h3
+    class="font-label-caps text-label-caps text-on-surface mb-2"
+>
+    PURPOSE
+</h3>
+
+
+<p
+    class="font-body-md text-body-md text-on-surface-variant"
+>
+    Driven by a singular mission to build technology that protects, empowers, and saves lives.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOUNDER SECTION
+========================= -->
+
+<section
+    class="w-full py-32 relative flex items-center justify-center overflow-hidden"
+    id="founder"
+>
+
+
+<!-- Background -->
+
+<div
+    class="absolute inset-0 bg-surface-container-lowest z-0"
+></div>
+
+
+<div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] pointer-events-none z-0 parallax-bg"
+    data-speed="0.08"
+></div>
+
+
+<div
+    class="w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center"
+>
+
+
+<!-- Founder Text -->
+
+<div
+    class="order-2 md:order-1 flex flex-col gap-8 reveal-on-scroll"
+>
+
+<div>
+
+<h4
+    class="font-label-caps text-label-caps text-primary tracking-widest mb-2"
+>
+    THE PERSON BEHIND THE VISION
+</h4>
+
+
+<h2
+    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg gradient-text tracking-tighter mb-4"
+>
+    MD SHAFIULLAH (SAIF)
+</h2>
+
+
+<p
+    class="font-body-lg text-body-lg text-on-surface-variant"
+>
+    Founder &amp; CEO, NS Visions
+</p>
+
+</div>
+
+
+<div
+    class="glass-panel rounded-2xl p-8 border-l-4 border-l-primary interactive tilt-card"
+>
+
+<h3
+    class="font-display-xl-mobile text-[32px] md:text-[40px] leading-tight gradient-text mb-4"
+    style="transform: translateZ(30px);"
+>
+
+    BUILD.
+    <br/>
+    CREATE.
+    <br/>
+    INNOVATE.
+
+</h3>
+
+
+<p
+    class="font-body-md text-body-md text-on-surface-variant"
+    style="transform: translateZ(20px);"
+>
+
+    "Technology must serve a higher purpose. We don't just write code; we architect solutions that bridge the gap between human vulnerability and digital invincibility."
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     FOUNDER IMAGE
+========================= -->
+
+<div
+    class="order-1 md:order-2 relative h-[500px] md:h-[700px] rounded-3xl overflow-hidden glass-panel flex items-center justify-center reveal-on-scroll interactive founder-image-container"
+    style="transition-delay: 200ms;"
+>
+
+
+<!-- CEO IMAGE -->
+
+<img
+    src="ceo1.png"
+    alt="Founder and CEO of NS Visions"
+    class="absolute inset-0 w-full h-full founder-image object-cover"
+>
+
+
+<!-- DARK GRADIENT OVERLAY -->
+
+<div
+    class="absolute inset-0 bg-gradient-to-t from-[#131313]/40 via-transparent to-transparent pointer-events-none"
+></div>
+
+
+<!-- SUBTLE BORDER -->
+
+<div
+    class="absolute inset-0 rounded-3xl border border-white/10 pointer-events-none"
+></div>
+
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer
+    class="w-full border-t border-white/5 bg-surface-container-lowest bg-gradient-to-t from-black to-surface-container-lowest z-10 relative"
+>
+
+<div
+    class="max-w-7xl mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-gutter"
+>
+
+
+<!-- Footer Logo -->
+
+<a
+    href="index.html"
+    class="font-headline-lg text-on-surface text-2xl tracking-tighter interactive magnetic"
+>
+    NS Visions
+</a>
+
+
+<!-- Footer Links -->
+
+<div
+    class="flex gap-6 font-body-md text-body-md text-on-surface-variant"
+>
+
+<a
+    href="privacy.html"
+    class="hover:text-white transition-colors opacity-80 hover:opacity-100 interactive"
+>
+    Privacy
+</a>
+
+</div>
+
+
+<!-- Copyright -->
+
+<div
+    class="font-body-md text-body-md text-secondary-fixed-dim opacity-60"
+>
+    © 2026 NS Visions. All Rights Reserved.
+</div>
+
+</div>
+
+</footer>
+
+</div>
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+
+/* =========================================
+   1. SCROLL REVEAL
+========================================= */
+
+const observerOptions = {
+
+    threshold: 0.15,
+
+    rootMargin:
+        "0px 0px -100px 0px"
+
+};
+
+
+const observer =
+    new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'is-visible'
+                    );
+
+                }
+
+            });
+
+        },
+
+        observerOptions
+
+    );
+
+
+document
+    .querySelectorAll('.reveal-on-scroll')
+    .forEach((el) => {
+
+        observer.observe(el);
+
+    });
+
+
+
+/* =========================================
+   2. MAGNETIC INTERACTIONS
+========================================= */
+
+const magneticElements =
+    document.querySelectorAll('.magnetic');
+
+
+magneticElements.forEach(el => {
+
+    el.addEventListener('mousemove', (e) => {
+
+        const rect =
+            el.getBoundingClientRect();
+
+
+        const x =
+            e.clientX -
+            rect.left -
+            rect.width / 2;
+
+
+        const y =
+            e.clientY -
+            rect.top -
+            rect.height / 2;
+
+
+        el.style.transform =
+            `translate(${x * 0.2}px, ${y * 0.2}px)`;
+
+    });
+
+
+    el.addEventListener('mouseleave', () => {
+
+        el.style.transform =
+            'translate(0px, 0px)';
+
+    });
+
+});
+
+
+
+/* =========================================
+   3. 3D TILT CARDS
+========================================= */
+
+const tiltCards =
+    document.querySelectorAll('.tilt-card');
+
+
+tiltCards.forEach(card => {
+
+    card.addEventListener('mousemove', (e) => {
+
+        const rect =
+            card.getBoundingClientRect();
+
+
+        const x =
+            e.clientX -
+            rect.left;
+
+
+        const y =
+            e.clientY -
+            rect.top;
+
+
+        const centerX =
+            rect.width / 2;
+
+
+        const centerY =
+            rect.height / 2;
+
+
+        const rotateX =
+            ((y - centerY) / centerY) * -10;
+
+
+        const rotateY =
+            ((x - centerX) / centerX) * 10;
+
+
+        let baseTransform = '';
+
+
+        if (
+            card.style.transform &&
+            card.style.transform.includes(
+                'translateY'
+            )
+        ) {
+
+            baseTransform =
+                'translateY(-20px) ';
+
+        }
+
+
+        card.style.transform =
+            `${baseTransform}
+             perspective(1000px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)`;
+
+    });
+
+
+    card.addEventListener('mouseleave', () => {
+
+        let baseTransform = '';
+
+
+        if (
+            card.style.transform &&
+            card.style.transform.includes(
+                'translateY'
+            )
+        ) {
+
+            baseTransform =
+                'translateY(-20px) ';
+
+        }
+
+
+        card.style.transform =
+            `${baseTransform}
+             perspective(1000px)
+             rotateX(0deg)
+             rotateY(0deg)`;
+
+    });
+
+});
+
+
+
+/* =========================================
+   4. PARALLAX
+========================================= */
+
+const parallaxElements =
+    document.querySelectorAll('.parallax-bg');
+
+
+let ticking = false;
+
+
+window.addEventListener('scroll', () => {
+
+    if (!ticking) {
+
+        window.requestAnimationFrame(() => {
+
+            const scrollY =
+                window.scrollY;
+
+
+            parallaxElements.forEach(el => {
+
+                const speed =
+                    parseFloat(
+                        el.getAttribute(
+                            'data-speed'
+                        )
+                    ) || 0.1;
+
+
+                el.style.transform =
+                    `translateY(${scrollY * speed}px)`;
+
+            });
+
+
+            ticking = false;
+
+        });
+
+
+        ticking = true;
+
+    }
+
+});
+
+
+
+/* =========================================
+   5. CUSTOM CURSOR
+========================================= */
+
+const cursor =
+    document.getElementById(
+        'customCursor'
+    );
+
+
+const interactiveElements =
+    document.querySelectorAll(
+        '.interactive, a, button'
+    );
+
+
+document.addEventListener('mousemove', (e) => {
+
+    cursor.style.left =
+        e.clientX + 'px';
+
+
+    cursor.style.top =
+        e.clientY + 'px';
+
+});
+
+
+interactiveElements.forEach(el => {
+
+    el.addEventListener('mouseenter', () => {
+
+        cursor.classList.add('hover');
+
+    });
+
+
+    el.addEventListener('mouseleave', () => {
+
+        cursor.classList.remove('hover');
+
+    });
+
+});
+
+
+
+/* =========================================
+   6. CURSOR WINDOW VISIBILITY
+========================================= */
+
+document.addEventListener('mouseleave', () => {
+
+    cursor.style.opacity = 0;
+
+});
+
+
+document.addEventListener('mouseenter', () => {
+
+    cursor.style.opacity = 1;
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
